@@ -7,8 +7,11 @@ export type Violation = {
   location: string;
 };
 
+export type Severity = "error" | "notice";
+
 export type Rule = {
   id: string;
+  severity?: Severity;
   message: string;
   run: (project: Project) => Violation[] | Promise<Violation[]>;
 };
@@ -26,6 +29,7 @@ function isRule(value: unknown): value is Rule {
     typeof value.id === "string" &&
     "message" in value &&
     typeof value.message === "string" &&
+    (!("severity" in value) || value.severity === "error" || value.severity === "notice") &&
     "run" in value &&
     typeof value.run === "function"
   );
