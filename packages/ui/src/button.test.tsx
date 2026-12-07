@@ -8,7 +8,11 @@ describe("Button", () => {
       event.preventDefault();
     });
     render(
-      <form onSubmit={(event) => onSubmit(event.nativeEvent)}>
+      <form
+        onSubmit={(event) => {
+          onSubmit(event.nativeEvent);
+        }}
+      >
         <Button>Cancel</Button>
         <Button type="submit">Save</Button>
       </form>,
