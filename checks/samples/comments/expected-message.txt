@@ -1,0 +1,1 @@
+Comments are banned. Use clear names, attributes for API descriptions, or a single `// external: <url>` line (`-- external: <url>` in SQL) pointing to an upstream constraint instead, for example `// external: https://github.com/vercel/next.js/issues/58597`.

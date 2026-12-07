@@ -1,0 +1,16 @@
+"use server";
+
+import { refresh } from "next/cache";
+import { getApiClient } from "./get-api-client";
+import { readNoteId, readNoteInput } from "./read-note-form";
+
+export async function updateNote(formData: FormData): Promise<void> {
+  const { error } = await getApiClient().PUT("/notes/{id}", {
+    params: { path: { id: readNoteId(formData) } },
+    body: readNoteInput(formData),
+  });
+  if (error) {
+    throw new Error(`Updating the note failed: ${error.message}`);
+  }
+  refresh();
+}
