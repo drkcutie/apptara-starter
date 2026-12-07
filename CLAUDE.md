@@ -4,7 +4,8 @@ The checks are the rules. Run them and fix what they report; each failure messag
 
 - `pnpm check`: every lint rule and custom check. Run it before each commit.
 - `pnpm turbo run build test typecheck`: build, tests and types across the workspace.
-- `pnpm verify`: drives Features against the running stack and records evidence. Run it after behaviour changes.
+- `pnpm verify`: drives Features against the running stack and records evidence. Run it after behaviour changes; the `verify` skill (`.claude/skills/verify/SKILL.md`) covers launching, driving and evidence.
+- Skills listed in `checks/vendored.json` are third-party: update them from upstream as `.claude/vendor/README.md` describes, never in place.
 - Domain words (Feature, Feature map, Invariant, Shared helper) are defined in `GLOSSARY.md`; decisions live in `docs/adr/`.
 
 ## Guardrails
