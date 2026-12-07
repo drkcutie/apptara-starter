@@ -1,0 +1,15 @@
+/.github/ @drkcutie
+/checks/ @drkcutie
+/apps/api/migrations/ @drkcutie
+/crates/auth/ @drkcutie
+**/auth/ @drkcutie
+/biome.json @drkcutie
+/clippy.toml @drkcutie
+/rustfmt.toml @drkcutie
+/deny.toml @drkcutie
+/sgconfig.yml @drkcutie
+/packages/eslint-config/ @drkcutie
+**/eslint.config.* @drkcutie
+/rust-toolchain.toml @drkcutie
+/.claude/settings.json @drkcutie
+/.claude/hooks/ @drkcutie
