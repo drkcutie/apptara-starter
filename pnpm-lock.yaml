@@ -262,7 +262,7 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
-  packages/effects:
+  packages/react-effects:
     devDependencies:
       '@testing-library/dom':
         specifier: 10.4.2

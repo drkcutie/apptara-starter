@@ -1,4 +1,4 @@
-import { useInterval } from "@repo/effects";
+import { useInterval } from "@repo/react-effects";
 import { useState } from "react";
 
 export function Clock() {

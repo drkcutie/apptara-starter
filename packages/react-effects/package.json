@@ -1,5 +1,5 @@
 {
-  "name": "@repo/effects",
+  "name": "@repo/react-effects",
   "private": true,
   "type": "module",
   "exports": {
