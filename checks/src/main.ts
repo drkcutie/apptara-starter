@@ -22,5 +22,5 @@ if (report.length > 0) {
   process.stdout.write(`${report.join("\n")}\n`);
   process.exitCode = 1;
 } else {
-  process.stdout.write(`pnpm check passed ${ruleFiles.length} rules.\n`);
+  process.stdout.write(`pnpm check passed ${String(ruleFiles.length)} rules.\n`);
 }

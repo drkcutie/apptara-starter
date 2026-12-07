@@ -1,0 +1,9 @@
+id: rust-no-allow-attribute
+language: rust
+severity: error
+message: "`#[allow]` and `#[expect]` lint attributes are banned. Use code that satisfies the lint instead; lint levels change only in the workspace Cargo.toml with review."
+rule:
+  any:
+    - kind: attribute_item
+    - kind: inner_attribute_item
+  regex: '^#!?\[\s*(allow|expect|cfg_attr\s*\(.*\b(allow|expect))\s*\('

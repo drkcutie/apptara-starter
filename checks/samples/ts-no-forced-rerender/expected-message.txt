@@ -1,0 +1,1 @@
+Forced re-renders (a random or time-based `key`, `forceUpdate()`) are banned. Use a stable `key` such as the item's id, and update state so React re-renders, instead.

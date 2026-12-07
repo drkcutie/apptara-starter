@@ -5,3 +5,5 @@ packages:
 
 saveExact: true
 engineStrict: true
+allowBuilds:
+  '@ast-grep/cli': false

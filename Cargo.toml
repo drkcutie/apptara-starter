@@ -21,3 +21,19 @@ tracing-subscriber = { version = "=0.3.23", features = ["fmt", "env-filter"] }
 utoipa = { version = "=6.0.0", features = ["axum_extras", "uuid", "chrono"] }
 utoipa-axum = "=0.3.0"
 uuid = { version = "=1.29.3", features = ["serde", "v4"] }
+
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+as_conversions = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+disallowed_methods = "deny"
+mem_forget = "deny"
+unused_result_ok = "deny"
+let_underscore_must_use = "deny"
+let_underscore_future = "deny"

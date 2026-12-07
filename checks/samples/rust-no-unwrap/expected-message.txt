@@ -1,0 +1,1 @@
+`unwrap()` is banned. Use `?` with a typed error, or a `match`/`if let` that handles the `None` or `Err` case, instead.

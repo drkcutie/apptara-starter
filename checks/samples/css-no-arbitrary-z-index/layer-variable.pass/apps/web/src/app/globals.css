@@ -1,0 +1,11 @@
+:root {
+  --z-modal: 40;
+}
+
+.dialog {
+  z-index: var(--z-modal);
+}
+
+.page {
+  z-index: 0;
+}

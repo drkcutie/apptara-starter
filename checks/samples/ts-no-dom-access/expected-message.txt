@@ -1,0 +1,1 @@
+Direct DOM access through `document` is banned. Use React state, props and refs instead, or a reviewed hook from the effects package for browser APIs.

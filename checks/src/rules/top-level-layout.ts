@@ -29,11 +29,13 @@ const allowedFiles = new Set([
   "compose.prod.yml",
   "compose.yml",
   "deny.toml",
+  "eslint.config.ts",
   "package.json",
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "rust-toolchain.toml",
   "rustfmt.toml",
+  "sgconfig.yml",
   "turbo.json",
 ]);
 

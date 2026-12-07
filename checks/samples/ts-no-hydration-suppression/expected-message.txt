@@ -1,0 +1,1 @@
+`suppressHydrationWarning` is banned. Use the same markup on server and client instead, moving browser-only values into a hook from the effects package.

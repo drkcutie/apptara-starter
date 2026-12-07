@@ -1,0 +1,1 @@
+Lint findings without their own check rule are banned. Use the fix the tool describes after the location instead, and add a check rule that names the replacement if the finding is common.

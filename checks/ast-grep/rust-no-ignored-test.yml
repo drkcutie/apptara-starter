@@ -1,0 +1,7 @@
+id: rust-no-ignored-test
+language: rust
+severity: error
+message: "`#[ignore]` tests are banned. Use a passing test instead, or delete the test and open an issue for the missing behaviour."
+rule:
+  kind: attribute_item
+  regex: '^#\[\s*ignore\b'

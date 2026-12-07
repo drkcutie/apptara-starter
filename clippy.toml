@@ -1,0 +1,5 @@
+disallowed-methods = [
+  { path = "std::thread::sleep", reason = "sleeps hide timing bugs; await a signal for the condition instead" },
+  { path = "tokio::time::sleep", reason = "sleeps hide timing bugs; await a signal for the condition instead", allow-invalid = true },
+  { path = "std::boxed::Box::leak", reason = "leaked memory is never freed; use normal ownership or Arc instead" },
+]
