@@ -84,6 +84,8 @@ describe("locked-paths hook", () => {
     ["apps/web/eslint.config.mjs", "apps/web/next.config.ts"],
     ["checks/src/rules/comments.ts", "docs/proposals.md"],
     ["checks/ast-grep/rules/no-unwrap.yml", "docs/adr/0001-rust-backend.md"],
+    ["packages/eslint-config/src/escape-hatches.ts", "packages/logger/src/index.ts"],
+    ["checks/src/lint/eslint.ts", "packages/verify/src/cli.ts"],
     [".claude/settings.json", ".claude/skills/verify/SKILL.md"],
     [".claude/hooks/locked-paths.ts", ".claude/skills/verify/features/notes.md"],
     ["crates/auth/src/lib.rs", "crates/database/src/lib.rs"],
@@ -249,6 +251,13 @@ describe("check-cap hook", () => {
       "Running `pnpm typecheck` after 3 consecutive failed check runs is banned",
     );
     expect(fourth.stderr).toContain("report to the user");
+  });
+
+  test("counts pnpm verify and pnpm e2e as check runs", () => {
+    fail("pnpm verify");
+    fail("pnpm e2e");
+    fail("pnpm verify notes");
+    expect(attempt("pnpm e2e").exitCode).toBe(2);
   });
 
   test("still allows commands that are not check runs once capped", () => {

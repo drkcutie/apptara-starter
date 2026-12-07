@@ -4,7 +4,7 @@ import { block, projectRoot, readHookInput, stringField } from "./hook-input.ts"
 import { programWords, splitCommand } from "./shell-words.ts";
 
 const failureLimit = 3;
-const pnpmChecks = new Set(["check", "lint", "typecheck", "test", "verify"]);
+const pnpmChecks = new Set(["check", "lint", "typecheck", "test", "verify", "e2e"]);
 const cargoChecks = new Set(["clippy", "test", "nextest"]);
 
 function checkRun(command: string): string | undefined {
