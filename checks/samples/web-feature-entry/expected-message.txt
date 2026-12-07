@@ -1,0 +1,1 @@
+Logic, wildcard exports and default exports in a Feature's index.ts are banned. Use named re-exports instead, such as export { NoteList } from "./components/note-list".

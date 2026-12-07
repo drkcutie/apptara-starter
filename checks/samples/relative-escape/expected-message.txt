@@ -1,0 +1,1 @@
+Relative imports that leave a Feature or Shared helper folder are banned. Use an alias import instead, such as @/shared/<purpose>/<file> or @repo/<package>.

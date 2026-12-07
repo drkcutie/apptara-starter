@@ -1,0 +1,1 @@
+Logic in Next.js route files is banned. Use a function exported from a Feature's index.ts instead, and keep the route to imports, awaited Feature calls and JSX.

@@ -1,0 +1,1 @@
+Files outside the API Feature shape are banned. Use apps/api/src/<feature>/ with exactly mod.rs (pub(crate) fn router), routes/{mod,list,get,create,update,delete}.rs, service.rs, repo.rs, model.rs and error.rs instead.

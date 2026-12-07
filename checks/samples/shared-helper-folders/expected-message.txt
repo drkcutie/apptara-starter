@@ -1,0 +1,1 @@
+Files directly inside a shared/ folder are banned. Use a purpose-named folder instead, for example apps/web/src/shared/format-date/format-date.ts.

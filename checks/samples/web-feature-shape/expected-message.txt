@@ -1,0 +1,1 @@
+Files outside the web Feature shape are banned. Use features/<feature>/ with exactly index.ts, components/<component>.tsx, api/<verb>-<thing>.ts and verify.ts instead, nested no deeper than one folder.

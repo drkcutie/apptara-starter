@@ -1,0 +1,1 @@
+Shared helpers importing a Feature are banned. Use a parameter or callback passed in by the Feature instead, so the helper stays free of business rules.
