@@ -4,6 +4,8 @@ mod repo;
 mod routes;
 mod service;
 
+pub(crate) use service::seed_welcome_note;
+
 use database::Database;
 use utoipa_axum::router::OpenApiRouter;
 use utoipa_axum::routes;

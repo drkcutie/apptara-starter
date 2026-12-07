@@ -33,6 +33,20 @@ pub async fn delete_note(database: &Database, id: Uuid) -> Result<(), NotesError
     }
 }
 
+pub async fn seed_welcome_note(database: &Database) -> Result<(), NotesError> {
+    if repo::list_notes(database).await?.is_empty() {
+        create_note(
+            database,
+            NoteInput {
+                title: String::from("Welcome to apptara-starter"),
+                body: String::from("This Note was seeded for local development."),
+            },
+        )
+        .await?;
+    }
+    Ok(())
+}
+
 fn required_title(title: &str) -> Result<&str, NotesError> {
     let trimmed = title.trim();
     if trimmed.is_empty() {

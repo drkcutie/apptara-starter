@@ -1,11 +1,14 @@
 use std::error::Error;
 
-use sqlx::PgPool;
+use database::Database;
+use settings::SettingsReader;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
-    let database_url = std::env::var("DATABASE_URL").map_err(|_| "DATABASE_URL must be set")?;
-    let pool = PgPool::connect(&database_url).await?;
-    api::MIGRATOR.run(&pool).await?;
+    let mut reader = SettingsReader::from_environment();
+    let database_url = reader.text("DATABASE_URL");
+    let database_url = reader.finish(database_url)?;
+    let database = Database::connect(&database_url).await?;
+    api::migrate(&database).await?;
     Ok(())
 }

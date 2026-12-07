@@ -60,6 +60,14 @@ pub fn app(pool: PgPool, verifier: TokenVerifier) -> Router {
         .with_state(Database::new(pool))
 }
 
+pub async fn seed(database: &Database) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    Ok(notes::seed_welcome_note(database).await?)
+}
+
+pub async fn migrate(database: &Database) -> Result<(), sqlx::migrate::MigrateError> {
+    database.migrate(&MIGRATOR).await
+}
+
 pub fn openapi() -> utoipa::openapi::OpenApi {
     router().into_openapi()
 }

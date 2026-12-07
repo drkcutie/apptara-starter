@@ -3,11 +3,11 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use database::Database;
 use reqwest::Url;
 use serde::Deserialize;
 use serde_json::json;
 use settings::SettingsReader;
-use sqlx::PgPool;
 
 type SeedOutcome<T> = Result<T, Box<dyn Error + Send + Sync>>;
 
@@ -69,53 +69,6 @@ fn read_settings() -> SeedOutcome<SeedSettings> {
     Ok(settings)
 }
 
-async fn seed_welcome_note(pool: &PgPool) -> SeedOutcome<()> {
-    sqlx::query!(
-        "INSERT INTO notes (title, body) SELECT $1, $2 WHERE NOT EXISTS (SELECT 1 FROM notes)",
-        "Welcome to apptara-starter",
-        "This Note was seeded for local development."
-    )
-    .execute(pool)
-    .await?;
-    Ok(())
-}
-
-async fn seed_readonly_role(pool: &PgPool, user: &str, password: &str) -> SeedOutcome<()> {
-    let mut transaction = pool.begin().await?;
-    sqlx::query!(
-        "SELECT set_config('seed.readonly_user', $1, true) AS readonly_user, set_config('seed.readonly_password', $2, true) AS readonly_password",
-        user,
-        password
-    )
-    .fetch_one(&mut *transaction)
-    .await?;
-    sqlx::query!(
-        r"DO $$
-DECLARE
-  readonly_user text := current_setting('seed.readonly_user');
-  readonly_password text := current_setting('seed.readonly_password');
-BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = readonly_user) THEN
-    EXECUTE format('ALTER ROLE %I WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', readonly_user, readonly_password);
-  ELSE
-    EXECUTE format('CREATE ROLE %I WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', readonly_user, readonly_password);
-  END IF;
-  EXECUTE format('ALTER ROLE %I SET default_transaction_read_only = on', readonly_user);
-  EXECUTE format('GRANT CONNECT ON DATABASE %I TO %I', current_database(), readonly_user);
-  EXECUTE format('GRANT USAGE ON SCHEMA public TO %I', readonly_user);
-  EXECUTE format('GRANT SELECT ON ALL TABLES IN SCHEMA public TO %I', readonly_user);
-  EXECUTE format('GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO %I', readonly_user);
-  EXECUTE format('ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO %I', readonly_user);
-  EXECUTE format('ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON SEQUENCES TO %I', readonly_user);
-END
-$$"
-    )
-    .execute(&mut *transaction)
-    .await?;
-    transaction.commit().await?;
-    Ok(())
-}
-
 async fn sign_in(
     client: &reqwest::Client,
     auth_dev_url: &str,
@@ -163,9 +116,11 @@ fn save_session(web_url: &str, role: &str, token: &TokenReply) -> SeedOutcome<()
 }
 
 async fn seed(settings: SeedSettings) -> SeedOutcome<()> {
-    let pool = PgPool::connect(&settings.database_url).await?;
-    seed_welcome_note(&pool).await?;
-    seed_readonly_role(&pool, &settings.readonly_user, &settings.readonly_password).await?;
+    let database = Database::connect(&settings.database_url).await?;
+    api::seed(&database).await?;
+    database
+        .grant_read_only_role(&settings.readonly_user, &settings.readonly_password)
+        .await?;
     let client = reqwest::Client::new();
     let accounts = [
         TestAccount {

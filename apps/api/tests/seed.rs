@@ -168,6 +168,37 @@ async fn saves_a_signed_in_session_per_role(pool: PgPool) -> TestOutcome {
 }
 
 #[sqlx::test]
+async fn seeds_the_welcome_note_once_however_often_it_runs(pool: PgPool) -> TestOutcome {
+    let provider = TestProvider::start("apptara-test", "apptara-api", "secret").await?;
+    let run = SeedRun::new(&pool)?;
+
+    for _ in 0..2 {
+        let output = run.command("local", &provider).output().await?;
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8(output.stderr)?
+        );
+    }
+
+    let reply = send(pool.clone(), Method::GET, "/notes", None).await?;
+    assert_eq!(reply.status, StatusCode::OK);
+    let titles: Vec<&Value> = reply
+        .body
+        .as_array()
+        .ok_or("the reply is not a list")?
+        .iter()
+        .map(|note| &note["title"])
+        .collect();
+    assert_eq!(titles, [&json!("Welcome to apptara-starter")]);
+    assert_eq!(
+        reply.body[0]["body"],
+        json!("This Note was seeded for local development.")
+    );
+    run.remove(&pool).await
+}
+
+#[sqlx::test]
 async fn creates_accounts_that_sign_in_with_the_local_passwords(pool: PgPool) -> TestOutcome {
     let provider = TestProvider::start("apptara-test", "apptara-api", "secret").await?;
     let run = SeedRun::new(&pool)?;
