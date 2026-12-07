@@ -26,12 +26,12 @@ impl IntoResponse for AppError {
             Self::Database(cause) => {
                 tracing::error!(error = %cause, "database request failed");
                 (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(ErrorBody {
-                    message: String::from("internal error"),
-                }),
-            )
-                .into_response()
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(ErrorBody {
+                        message: String::from("internal error"),
+                    }),
+                )
+                    .into_response()
             }
         }
     }
