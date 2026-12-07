@@ -4,7 +4,7 @@ Decisions not yet made, and ideas deliberately postponed. When an item is decide
 
 ## Open questions
 
-None.
+- **Staging test accounts for the daily scheduled task.** The task cannot sign in to staging: `pnpm seed` needs direct database access and the local `auth-dev` issuer, and staging has neither. Each project needs a strategy for staging test accounts (and their sessions) before the task can drive Features there.
 
 ## Postponed
 
@@ -18,6 +18,8 @@ None.
 | LT5 | Weekly "gardener" job removing duplicated or deprecated patterns | After the first real project |
 | LT7 | Statecharts and property-based UI tests (formal verification skills ship with the template, unused by default) | When a specific feature needs them |
 | — | A Rust service for a measured hot path beyond the main API | When profiling shows a need |
+| — | Move the API off `chrono` to `time` or `jiff` (RUSTSEC-2026-0543 is ignored in `deny.toml` and in `.github/osv-scanner.toml`, whose ignore expires 2027-03-07) | Before 2027-03-07, or when sqlx drops `chrono` |
+| — | Role-based authorization in the API (tokens already carry `role`, unused) | When a Feature needs admin-only actions |
 
 ## Rejected
 
