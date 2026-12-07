@@ -14,3 +14,5 @@ minimumReleaseAgeExclude:
   - '@squawk-cli/linux-x64@2.75.0'
   - '@squawk-cli/win32-x64@2.75.0'
   - squawk-cli@2.75.0
+allowBuilds:
+  '@ast-grep/cli': true
