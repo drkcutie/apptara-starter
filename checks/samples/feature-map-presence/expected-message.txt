@@ -1,0 +1,1 @@
+Web Features without a Feature map are banned. Use .claude/skills/verify/features/<feature>.md, named after a web Feature folder, instead.

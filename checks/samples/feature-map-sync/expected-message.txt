@@ -1,0 +1,1 @@
+Feature components changed after the Feature map was last synced are banned. Use the same change to update .claude/skills/verify/features/<feature>.md and its "sync: <commit>" line instead.

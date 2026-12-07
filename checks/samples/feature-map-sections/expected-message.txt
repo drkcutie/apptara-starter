@@ -1,0 +1,1 @@
+Feature maps without exactly the four sections and a sync marker are banned. Use "## Sub-features", "## How to get to it (user POV)", "## Driving it", "## Gotchas" in that order and a "sync: <commit>" line instead.

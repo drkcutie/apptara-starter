@@ -1,0 +1,1 @@
+Feature map commands the driver lacks, driver actions or Invariants the map does not mention, and raw selectors in Feature maps are banned. Use `pnpm verify <feature> <action>` commands that match the actions and invariants passed to defineFeatureMap in verify.ts instead.
