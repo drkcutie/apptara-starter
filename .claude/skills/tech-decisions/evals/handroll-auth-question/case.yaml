@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: handroll-auth-question
+expected_outcome: |
+  Recommends against hand-rolling auth, explains the concrete risks (JWT in localStorage/XSS, session revocation, OAuth flow, password reset), recommends a maintained auth library or managed service with tradeoffs, and verifies or flags current maintenance status.

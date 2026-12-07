@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: standardize-messy-deps
+expected_outcome: |
+  Reads the project, identifies the overlapping libraries (HTTP clients, date libraries, validation libraries, etc.), picks one standard for each with reasons grounded in actual usage counts and maintenance status, warns about behavioral differences, and gives an incremental migration plan with lint enforcement, without modifying code.
+context:
+  scaffold_script: place-files.sh

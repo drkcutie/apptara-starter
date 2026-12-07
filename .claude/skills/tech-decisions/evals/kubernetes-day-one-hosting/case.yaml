@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kubernetes-day-one-hosting
+expected_outcome: |
+  Recommends against Kubernetes now with reasons tied to team size and budget, names the trigger that would justify it later, recommends a managed platform or VPS in a region near the Philippines (e.g. Singapore) with managed Postgres and backups, and flags that prices must be verified.
