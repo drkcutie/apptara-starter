@@ -1,6 +1,6 @@
 # Notes
 
-sync: b8cbde1
+sync: ce43402
 
 A signed-in member keeps short notes, each with a title and an optional body, on a single page.
 
