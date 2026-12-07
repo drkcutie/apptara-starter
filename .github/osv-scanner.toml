@@ -1,0 +1,4 @@
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-03-07T00:00:00Z
+reason = "chrono is unmaintained with no fixed version; sqlx 0.9.1 depends on it. Remove once the API moves to the time or jiff crate."
