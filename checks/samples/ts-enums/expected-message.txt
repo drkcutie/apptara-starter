@@ -1,0 +1,1 @@
+Enums are banned. Use a union of string literals instead, for example type Status = "draft" | "published".

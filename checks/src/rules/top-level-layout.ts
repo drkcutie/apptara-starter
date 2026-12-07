@@ -29,6 +29,7 @@ const allowedFiles = new Set([
   "compose.prod.yml",
   "compose.yml",
   "deny.toml",
+  "eslint.config.js",
   "package.json",
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",

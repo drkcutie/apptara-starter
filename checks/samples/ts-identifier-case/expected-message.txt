@@ -1,0 +1,1 @@
+UPPER_CASE, snake_case and underscore-prefixed identifiers are banned. Use camelCase instead, or PascalCase for types and React components, for example maxRetries instead of MAX_RETRIES.
