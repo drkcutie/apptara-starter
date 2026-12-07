@@ -3,6 +3,7 @@ WORKDIR /workspace
 ENV SQLX_OFFLINE=true
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY .sqlx ./.sqlx
+COPY crates ./crates
 COPY apps/api ./apps/api
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/workspace/target \

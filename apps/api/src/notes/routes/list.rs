@@ -1,10 +1,10 @@
+use app_error::{AppError, ErrorBody};
 use axum::Json;
 use axum::extract::State;
 use sqlx::PgPool;
 
-use super::models::Note;
-use super::repository;
-use crate::app_error::{AppError, ErrorBody};
+use crate::notes::model::Note;
+use crate::notes::service;
 
 #[utoipa::path(
     get,
@@ -18,5 +18,5 @@ use crate::app_error::{AppError, ErrorBody};
     )
 )]
 pub async fn list_notes(State(pool): State<PgPool>) -> Result<Json<Vec<Note>>, AppError> {
-    Ok(Json(repository::list_notes(&pool).await?))
+    Ok(Json(service::list_notes(&pool).await?))
 }
