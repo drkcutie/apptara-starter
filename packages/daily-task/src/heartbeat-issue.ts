@@ -73,6 +73,13 @@ export function heartbeatField(body: string, name: string): string | undefined {
   return line?.slice(line.indexOf(":") + 1).trim();
 }
 
+export const staleAfterHours = 36;
+
+export function heartbeatHoursOld(body: string, now: number): number | undefined {
+  const lastRun = Date.parse(heartbeatField(body, "last-run") ?? "");
+  return Number.isNaN(lastRun) ? undefined : Math.floor((now - lastRun) / 3_600_000);
+}
+
 export function countFeatures(root: string): number {
   const featuresFolder = join(root, "apps/web/src/features");
   if (!existsSync(featuresFolder)) {

@@ -2,22 +2,22 @@ import {
   countFeatures,
   findHeartbeatIssue,
   heartbeatField,
+  heartbeatHoursOld,
   heartbeatLabel,
+  staleAfterHours,
 } from "./heartbeat-issue.ts";
 
-const staleAfterHours = 36;
 const setupHint =
   'Check the daily scheduled task at https://claude.ai/code/routines; README.md "Daily scheduled task" lists its setup values.';
 
 function heartbeatProblems(body: string, featureCount: number): string[] {
-  const lastRun = Date.parse(heartbeatField(body, "last-run") ?? "");
-  if (Number.isNaN(lastRun)) {
+  const hours = heartbeatHoursOld(body, Date.now());
+  if (hours === undefined) {
     return [
       `The heartbeat issue has no valid \`last-run:\` line, so the daily task never wrote it. ${setupHint}`,
     ];
   }
   const problems: string[] = [];
-  const hours = Math.floor((Date.now() - lastRun) / 3_600_000);
   if (hours > staleAfterHours) {
     problems.push(
       `The heartbeat is ${String(hours)} hours old (limit ${String(staleAfterHours)}), so the daily task is off or failing. ${setupHint}`,
