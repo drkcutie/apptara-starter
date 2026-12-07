@@ -73,7 +73,7 @@ pass "a backup taken from the prod stack restores into a scratch database"
 
 "${compose[@]}" down --volumes --remove-orphans
 "${compose[@]}" up --detach --wait postgres || fail "postgres did not start"
-"${compose[@]}" exec -T postgres psql --username="$POSTGRES_USER" --dbname="$POSTGRES_DB" --quiet --command \
+"${compose[@]}" exec -T postgres psql --host=127.0.0.1 --username="$POSTGRES_USER" --dbname="$POSTGRES_DB" --quiet --command \
   "CREATE TABLE _sqlx_migrations (version BIGINT PRIMARY KEY, description TEXT NOT NULL, installed_on TIMESTAMPTZ NOT NULL DEFAULT now(), success BOOLEAN NOT NULL, checksum BYTEA NOT NULL, execution_time BIGINT NOT NULL); INSERT INTO _sqlx_migrations VALUES (20261207000000, 'notes create table', now(), true, '\\x00', 0);" \
   || fail "could not plant a modified migration"
 if "${compose[@]}" up --detach --wait --wait-timeout 120; then
