@@ -1,0 +1,1 @@
+Rule messages that do not name a replacement are banned. Use the form "<X> is banned. Use <Y> instead." instead, for example "Enums are banned. Use a union of string literals instead."

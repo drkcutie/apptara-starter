@@ -1,4 +1,11 @@
-import { createNote, deleteNote, listNotes, NoteForm, NoteList, updateNote } from "@/features/notes";
+import {
+  createNote,
+  deleteNote,
+  listNotes,
+  NoteForm,
+  NoteList,
+  updateNote,
+} from "@/features/notes";
 
 export const dynamic = "force-dynamic";
 

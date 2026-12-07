@@ -1,0 +1,1 @@
+Unformatted Rust is banned. Use `pnpm format` instead, which rewrites the file with rustfmt.
