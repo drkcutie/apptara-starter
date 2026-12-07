@@ -10,6 +10,7 @@ use utoipa::ToSchema;
 #[derive(Debug)]
 pub enum AppError {
     BadRequest(String),
+    Unauthorized(String),
     NotFound(String),
     MethodNotAllowed(String),
     Invalid(String),
@@ -49,6 +50,7 @@ impl IntoResponse for AppError {
     fn into_response(self) -> Response {
         let (status, message) = match self {
             Self::BadRequest(message) => (StatusCode::BAD_REQUEST, message),
+            Self::Unauthorized(message) => (StatusCode::UNAUTHORIZED, message),
             Self::NotFound(message) => (StatusCode::NOT_FOUND, message),
             Self::MethodNotAllowed(message) => (StatusCode::METHOD_NOT_ALLOWED, message),
             Self::Invalid(message) => (StatusCode::UNPROCESSABLE_ENTITY, message),

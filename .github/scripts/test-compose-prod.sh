@@ -14,6 +14,10 @@ export POSTGRES_USER="apptara"
 export POSTGRES_PASSWORD="prod-test-password"
 export POSTGRES_DB="apptara"
 export DATABASE_URL="postgres://apptara:prod-test-password@postgres:5432/apptara"
+export AUTH_JWKS_URL="https://auth.invalid/.well-known/jwks.json"
+export AUTH_ISSUER="apptara-prod-test"
+export AUTH_AUDIENCE="apptara-api"
+export AUTH_SIGN_IN_URL="https://auth.invalid/token"
 
 work_dir="$(mktemp -d)"
 compose=(docker compose --env-file /dev/null -f compose.yml -f compose.prod.yml)
@@ -56,15 +60,17 @@ redirect_status="$(curl --silent --output /dev/null --write-out '%{http_code}' "
 [[ "$redirect_status" == "308" ]] || fail "plain HTTP returned $redirect_status, expected a 308 redirect to HTTPS"
 pass "plain HTTP redirects to HTTPS"
 
-api_body="$(curl --silent --show-error --fail --cacert "$work_dir/root.crt" "https://localhost:$HTTPS_PORT/api/notes")" \
+api_status="$(curl --silent --output "$work_dir/api-body.json" --write-out '%{http_code}' --cacert "$work_dir/root.crt" "https://localhost:$HTTPS_PORT/api/notes")" \
   || fail "GET https://localhost:$HTTPS_PORT/api/notes failed"
-[[ "$api_body" == \[* ]] || fail "/api/notes did not return a JSON array: $api_body"
-pass "HTTPS /api/notes reaches the API: $api_body"
+api_body="$(cat "$work_dir/api-body.json")"
+[[ "$api_status" == "401" && "$api_body" == *"bearer token"* ]] \
+  || fail "/api/notes without a token returned $api_status: $api_body"
+pass "HTTPS /api/notes reaches the API, which asks for a bearer token: $api_body"
 
 web_body="$(curl --silent --show-error --fail --location --cacert "$work_dir/root.crt" "https://localhost:$HTTPS_PORT/")" \
   || fail "GET https://localhost:$HTTPS_PORT/ failed"
-[[ "$web_body" == *"<h1>Notes</h1>"* ]] || fail "the web app did not render the Notes page over HTTPS"
-pass "HTTPS / reaches the web app and renders Notes"
+[[ "$web_body" == *"<h1>Sign in</h1>"* ]] || fail "the web app did not render the sign-in page over HTTPS"
+pass "HTTPS / reaches the web app and asks a signed-out visitor to sign in"
 
 "${compose[@]}" exec -T postgres sh -c 'pg_dump --format=custom --username="$POSTGRES_USER" "$POSTGRES_DB"' >"$work_dir/backup.dump" \
   || fail "pg_dump inside the postgres service failed"
