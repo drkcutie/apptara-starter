@@ -1,0 +1,1 @@
+Migration operations that squawk flags as unsafe are banned. Use the safe form squawk names instead, for example SET lock_timeout before ALTER TABLE, or CREATE INDEX CONCURRENTLY in a -- no-transaction migration.

@@ -1,0 +1,1 @@
+Item names that repeat their module name are banned. Use the plain name instead and let the module path qualify it, for example notes::Service instead of notes::NotesService.

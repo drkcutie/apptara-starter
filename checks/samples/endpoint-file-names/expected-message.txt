@@ -1,0 +1,1 @@
+Endpoint files not named list, get, create, update or delete are banned. Use one file per verb instead, for example notes/create.rs for POST /notes.

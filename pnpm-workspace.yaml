@@ -5,3 +5,12 @@ packages:
 
 saveExact: true
 engineStrict: true
+minimumReleaseAgeExclude:
+  - '@squawk-cli/darwin-arm64@2.75.0'
+  - '@squawk-cli/darwin-x64@2.75.0'
+  - '@squawk-cli/linux-arm64-musl@2.75.0'
+  - '@squawk-cli/linux-arm64@2.75.0'
+  - '@squawk-cli/linux-x64-musl@2.75.0'
+  - '@squawk-cli/linux-x64@2.75.0'
+  - '@squawk-cli/win32-x64@2.75.0'
+  - squawk-cli@2.75.0

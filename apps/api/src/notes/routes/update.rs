@@ -24,7 +24,7 @@ use crate::notes::service;
         (status = INTERNAL_SERVER_ERROR, description = "The Note could not be saved", body = ErrorBody)
     )
 )]
-pub async fn update_note(
+pub async fn handle(
     State(database): State<Database>,
     id: Result<Path<Uuid>, PathRejection>,
     payload: Result<Json<NoteInput>, JsonRejection>,
