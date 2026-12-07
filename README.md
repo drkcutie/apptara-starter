@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#the-idea">The idea</a> ·
+  <a href="#philosophy">Philosophy</a> ·
   <a href="#what-it-catches">What it catches</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#supported-agents">Agents</a> ·
@@ -48,25 +48,58 @@
   </tr>
 </table>
 
-## The idea
+## Philosophy
 
-**Good input, good output.**
+**A clean codebase is the best prompt.**
 
-AI agents copy what they see. Clean code in, clean code out. Messy code in, messy code out.
+AI agents learn from your code more than from your instructions. Every file they open teaches them how to write the next one. Clean code in, clean code out. Messy code in, messy code out.
 
-So this project doesn't beg the agent to behave. It keeps the code clean, and it rejects anything that isn't.
+So the goal is simple: **keep the codebase clean, so it's always good input.** That comes down to five things.
 
-Four simple rules:
+**1. Folder structure**
 
-1. **If it matters, make it a check.** Don't write a rule down and hope. Turn it into a check that fails.
-2. **Check the small stuff.** Agents get the small things wrong: where files go, what they're called, what can talk to what. So we check those.
-3. **Ban what goes bad and ban cheating.**
-   - Comments go out of date, so they're banned.
-   - Shortcuts that switch a check off are banned (`any`, `unwrap()`, `eslint-disable`).
-   - Quick hacks that hide a bug are banned (like reloading the page).
-4. **Same shape everywhere.** Every part of the app is built the same way. The agent has one example to copy and nothing to make up.
+- Every Feature has the same folders and files. Notes is the example to copy.
+- The top of the repo has a fixed layout: `apps/`, `packages/`, `crates/`, `checks/`, `docs/`.
+- No junk folders like `utils/`, `common/` or `lib/`. Every folder is named for what it does.
 
-This follows Lauren Tan's talk *All Code Is Slop (Except Mine)*. Every time you fix an agent's mistake, turn it into a check, so it never happens again.
+The agent never has to guess where a file goes. There's one right place.
+
+**2. Architecture**
+
+- Features don't reach into each other. Pages combine them.
+- Shared code lives in clearly named helpers that at least two Features use.
+- Each layer has one job. In the API: routes handle requests, the service holds the logic, the repo talks to the database.
+
+**3. API design**
+
+- The Rust API owns the database. The web app never touches it.
+- The web app talks to the API only through a generated, typed client. If the API changes and the client isn't regenerated, CI fails.
+- Errors are typed and handled, not ignored or crashed on.
+
+The agent can't wire things together the wrong way, because there's only one way.
+
+**4. Nuances**
+
+Agents get the big picture right and the small details wrong. So the small details are checked too:
+
+- File names are kebab-case. Booleans start with `is`, `has`, `can` or `should`.
+- No vague names like `data`, `temp` or `result`.
+- No comments. They go out of date. Names and tests explain the code instead.
+- Bug fixes come with a test. Pull request titles follow one format.
+
+**5. No quick fixes**
+
+A quick fix makes a problem disappear without fixing it. Agents love them. They're all banned:
+
+- **Turning a check off:** `any`, `@ts-ignore`, `eslint-disable`, `#[allow]`
+- **Hiding a bug:** reloading the page, waiting on a timer, hiding a warning
+- **Crashing instead of handling an error:** `unwrap()`, `expect()`
+
+The only way past a failing check is to fix the real problem.
+
+**All of this is enforced by checks.** None of it is just written down and hoped for. If a rule matters, it fails the build. That's how the codebase stays clean no matter who, or what, writes the next line.
+
+This follows Lauren Tan's talk *All Code Is Slop (Except Mine)*: every time you fix an agent's mistake, turn it into a check, so it never happens again.
 
 ## What it catches
 
@@ -82,13 +115,9 @@ This follows Lauren Tan's talk *All Code Is Slop (Except Mine)*. Every time you 
 | **Junk folders** | `utils/`, `common/`, `lib/` | A folder named for what it does |
 | **Bug fix with no test** | A `fix:` pull request with no test | Add a test that fails without the fix |
 
-Every error looks the same: **what's wrong, where, and what to do instead.**
+When a check fails, it tells you exactly what to do. For example, if an agent writes `location.reload()`, it sees:
 
-```console
-$ pnpm check
-feature-imports-feature: apps/web/src/features/notes/api/list-notes.ts imports @/features/bookings: Importing one Feature from another is banned. Use a Next.js route that composes both Features' index.ts instead, or move the shared code into a Shared helper or its own Feature.
-ts-no-page-reload: apps/web/src/features/notes/components/note-list.tsx:12: Page reloads (`location.reload()`) are banned. Use a state update, or `router.refresh()` from `next/navigation` to re-fetch server data, instead.
-```
+> Page reloads are banned. Use a state update, or `router.refresh()`, instead.
 
 ## How it works
 
@@ -256,46 +285,45 @@ Server setup and secrets are in [`docs/adr/0002-compose-deployment.md`](docs/adr
 </details>
 
 <details>
-<summary><b>Daily auto-check</b></summary>
+<summary><b>Daily auto-check (optional)</b></summary>
 
-Once a day, a Claude agent in the cloud:
+**What it is:** a Claude agent that runs once a day, by itself, in the cloud.
 
-- tests every part of the app on staging,
-- fixes testing docs that went out of date,
-- and posts a "heartbeat" to a GitHub issue labelled `agent-heartbeat`, so you know it ran.
+**What it does:**
 
-One person sets it up from their own claude.ai account. Its commits show up under that person's name.
+1. **Runs every Feature map on staging.** A Feature map is a short guide to one part of your app, plus a script that clicks through it. The routine runs each one on your live staging site.
+2. **Fixes maps that are out of date.** If the app changed and a map didn't, it updates the map and opens a pull request.
+3. **Cleans up stray docs.** It opens a pull request to delete markdown files nobody asked for.
+4. **Leaves a note on a GitHub issue saying "I ran today".**
 
-**Set it up** at https://claude.ai/code/routines (or `/schedule` in Claude Code):
+**Why:** if something breaks overnight, you find out the next morning.
+
+**How to set it up (about 10 minutes):**
+
+1. Go to https://claude.ai/code/routines and create a new routine.
+2. Paste the contents of `.claude/scheduled-task/prompt.md` as the instructions.
+3. Pick this repo, and set it to run daily.
+4. Create a cloud environment and paste `.claude/scheduled-task/setup.sh` as its setup script.
+5. Click **Run now** once to test it.
+
+The routine runs under your claude.ai account, so its commits show your name.
+
+**How you know it stopped:** if it misses a day, a GitHub workflow fails and Claude Code warns you when you open it.
+
+<details>
+<summary>Exact settings</summary>
 
 | Setting | Value |
 | --- | --- |
 | Name | `<repo> daily maintenance` |
-| Instructions | Paste all of `.claude/scheduled-task/prompt.md` |
-| Repositories | This repo only |
-| Trigger | Schedule → **Custom** → `23 2 * * *` (2:23 AM UTC daily) |
+| Trigger | Schedule → **Custom** → `23 2 * * *` (2:23 AM UTC) |
 | Model | Default |
 | Connectors | Remove all |
-| Cloud environment | A new one called `<repo>-daily` (below) |
-
-**Cloud environment:**
-
-| Setting | Value |
-| --- | --- |
-| Network access | **Limited**, and tick **Allow package managers** |
+| Network access | **Limited**, tick **Allow package managers** |
 | Allowed domains | `<staging domain>`, `cdn.playwright.dev`, `playwright.download.prss.microsoft.com` |
 | Environment variables | `GITHUB_REPOSITORY=<owner>/<repo>`, `WEB_URL=https://<staging domain>`, `VERIFY_API_URL=https://<staging domain>/api`, `SEED_ADMIN_PASSWORD=<staging admin password>`, `SEED_MEMBER_PASSWORD=<staging member password>` |
-| Setup script | Paste all of `.claude/scheduled-task/setup.sh` |
 
-Click **Run now** once, then check that the `agent-heartbeat` issue updated.
-
-**If it stops running, you'll know:**
-
-- A GitHub workflow checks the heartbeat every day. It fails if the heartbeat is missing or more than 36 hours old. Run it by hand with `gh workflow run watchdog.yml`.
-- Claude Code also warns you when you start a session.
-- If your GitHub connection expires, the task turns off after 72 hours. Reconnect GitHub and turn it back on.
-
-These steps were checked against the [routines docs](https://code.claude.com/docs/en/routines) and [cloud environments docs](https://code.claude.com/docs/en/cloud-environments) on 2026-12-07.
+</details>
 
 </details>
 
