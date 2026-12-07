@@ -1,1 +1,14 @@
-[]
+[
+  ".claude/agents/impeccable-asset-producer.md",
+  ".claude/agents/impeccable-documenter.md",
+  ".claude/agents/impeccable-finish-reviewer.md",
+  ".claude/agents/impeccable-manual-edit-applier.md",
+  ".claude/agents/impeccable-motion-reviewer.md",
+  ".claude/docs/harness",
+  ".claude/skills/create-formal-verification-skill",
+  ".claude/skills/create-verification-skill",
+  ".claude/skills/impeccable",
+  ".claude/skills/maintain-formal-verification-skill",
+  ".claude/skills/maintain-verification-skill",
+  ".claude/skills/tech-decisions"
+]

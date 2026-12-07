@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "eslint/config";
 import {
   tsBooleanPrefixConfig,
@@ -9,7 +10,15 @@ import {
 import { reactEffectsConfig } from "./checks/src/eslint/react-effects.ts";
 import { reactHooksConfig } from "./checks/src/eslint/react-hooks.ts";
 
+const vendoredFolders: unknown = JSON.parse(
+  readFileSync(new URL("./checks/vendored.json", import.meta.url), "utf8"),
+);
+const vendoredIgnores = Array.isArray(vendoredFolders)
+  ? vendoredFolders.map((folder) => `${String(folder)}/**`)
+  : [];
+
 export default defineConfig([
+  { ignores: vendoredIgnores },
   { ignores: ["checks/samples/**", "**/.next/**", ".claude/worktrees/**"] },
   reactEffectsConfig,
   reactHooksConfig,
