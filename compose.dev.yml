@@ -1,0 +1,37 @@
+x-dev-database-url: &dev-database-url postgres://apptara:apptara@postgres:5432/apptara
+
+services:
+  postgres:
+    environment:
+      POSTGRES_USER: apptara
+      POSTGRES_PASSWORD: apptara
+      POSTGRES_DB: apptara
+    ports:
+      - "${DATABASE_PORT:-5432}:5432"
+
+  migrate:
+    environment:
+      DATABASE_URL: *dev-database-url
+
+  seed:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["seed"]
+    environment:
+      DATABASE_URL: *dev-database-url
+    init: true
+    restart: "no"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  api:
+    environment:
+      DATABASE_URL: *dev-database-url
+      API_PORT: "8080"
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
