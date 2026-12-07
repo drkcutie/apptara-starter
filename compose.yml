@@ -39,5 +39,21 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    init: true
+    environment:
+      - API_URL
+    healthcheck:
+      test: ["CMD", "node", "--eval", "fetch('http://127.0.0.1:3000/notes').then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    depends_on:
+      api:
+        condition: service_started
+
 volumes:
   postgres-data:
