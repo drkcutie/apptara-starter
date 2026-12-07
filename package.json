@@ -20,7 +20,10 @@
     "test:deploy": "bash .github/scripts/test-compose-prod.sh",
     "deploy:production": "gh workflow run deploy.yml --field environment=production --ref",
     "verify": "node packages/verify/src/cli.ts",
-    "e2e": "bash .github/scripts/run-e2e.sh"
+    "e2e": "bash .github/scripts/run-e2e.sh",
+    "heartbeat": "node packages/daily-task/src/heartbeat.ts",
+    "watchdog": "node packages/daily-task/src/watchdog.ts",
+    "markdown:unlisted": "node packages/daily-task/src/unlisted-markdown-report.ts"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
