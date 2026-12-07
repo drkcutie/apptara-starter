@@ -2,19 +2,55 @@ import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runDoctor } from "./doctor.ts";
 import { listCommands, loadFeatures } from "./load-features.ts";
+import type { Role } from "./index.ts";
 import { runCommand } from "./run-command.ts";
+import { writeStarterFeatureMap } from "./starter-feature-map.ts";
 import { readVerifySettings } from "./verify-settings.ts";
 
 const usage = [
   "Usage:",
   "  pnpm verify <feature> <command>   run one driver action or Invariant against the running stack",
   "  pnpm verify doctor                report whether the stack is worth driving",
+  "  pnpm verify add-feature-map <feature> <route> <role>",
+  "                                    write a starter Feature map and driver for a new Feature",
 ].join("\n");
+
+const roles: Role[] = ["admin", "member", "visitor"];
+
+function isRole(value: string | undefined): value is Role {
+  return roles.some((role) => role === value);
+}
+
+function isRoute(value: string | undefined): value is `/${string}` {
+  return value?.startsWith("/") === true;
+}
+
+function addFeatureMap([feature, route, role]: string[]): number {
+  if (feature === undefined || !isRoute(route) || !isRole(role)) {
+    process.stderr.write(
+      `${usage}\nadd-feature-map needs a Feature name, a route starting with / and a role of admin, member or visitor.\n`,
+    );
+    return 1;
+  }
+  const written = writeStarterFeatureMap(root, { feature, route, role });
+  process.stdout.write(
+    [
+      `Wrote ${written.driverPath}`,
+      `Wrote ${written.mapPath}`,
+      ...written.commands.map((command) => `Run it once: pnpm verify ${feature} ${command}`),
+      "",
+    ].join("\n"),
+  );
+  return 0;
+}
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 
 async function main(commandLine: string[]): Promise<number> {
   const [featureName, commandName] = commandLine;
+  if (featureName === "add-feature-map") {
+    return addFeatureMap(commandLine.slice(1));
+  }
   if (featureName === "doctor" && commandName === undefined) {
     return runDoctor(readVerifySettings(root), await loadFeatures(root));
   }
