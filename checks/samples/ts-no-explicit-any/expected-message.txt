@@ -1,1 +1,0 @@
-`any` is banned. Use a precise type, `unknown` plus a type guard, or a generic instead.

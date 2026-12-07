@@ -15,6 +15,7 @@ const allowedFiles = new Set([
   ".dockerignore",
   ".env.example",
   ".gitignore",
+  ".ignore",
   ".mcp.json",
   "CLAUDE.md",
   "Caddyfile",

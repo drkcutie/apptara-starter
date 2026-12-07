@@ -1,1 +1,0 @@
-`println!`, `eprintln!`, `print!` and `eprint!` are banned. Use `tracing::info!` or `tracing::error!` with structured fields instead.

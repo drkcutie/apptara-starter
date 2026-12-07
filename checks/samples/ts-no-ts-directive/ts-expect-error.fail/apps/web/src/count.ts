@@ -1,2 +1,0 @@
-// @ts-expect-error
-export const count: number = "three";

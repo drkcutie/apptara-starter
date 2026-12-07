@@ -1,1 +1,0 @@
-Type assertions (`value as T`, `<T>value`) are banned. Use a type guard, `satisfies`, or a schema parse that narrows `unknown` instead.
