@@ -352,7 +352,7 @@ describe("heartbeat hook", () => {
     if (ghOutput !== undefined) {
       writeFileSync(
         join(binFolder, "gh"),
-        `#!/bin/sh\nprintf '%s' "$FAKE_GH_OUTPUT"\nexit ${ghExitCode}\n`,
+        `#!/bin/sh\nprintf '%s' "$FAKE_GH_OUTPUT"\nexit ${String(ghExitCode)}\n`,
         {
           mode: 0o755,
         },

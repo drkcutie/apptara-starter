@@ -68,11 +68,11 @@ if (event === "UserPromptSubmit") {
   writeFailures(file, failures);
   if (failures >= failureLimit) {
     block(
-      `That was ${failures} consecutive failed check runs this session, so further check runs are now blocked. Stop and report to the user: what still fails, what you tried, and what you need from them.`,
+      `That was ${String(failures)} consecutive failed check runs this session, so further check runs are now blocked. Stop and report to the user: what still fails, what you tried, and what you need from them.`,
     );
   }
 } else if (run !== undefined && event === "PreToolUse" && readFailures(file) >= failureLimit) {
   block(
-    `Running \`${run}\` after ${failureLimit} consecutive failed check runs is banned. Use a report to the user instead: stop, summarise what still fails and what you tried, and report to the user; their reply resets the count.`,
+    `Running \`${run}\` after ${String(failureLimit)} consecutive failed check runs is banned. Use a report to the user instead: stop, summarise what still fails and what you tried, and report to the user; their reply resets the count.`,
   );
 }

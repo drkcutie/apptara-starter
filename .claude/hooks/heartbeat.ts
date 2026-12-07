@@ -50,7 +50,7 @@ function heartbeatNotice(root: string): string | undefined {
   }
   const hours = Math.floor((Date.now() - newest) / 3_600_000);
   return hours > staleAfterHours
-    ? `The daily scheduled task last reported ${hours} hours ago (limit ${staleAfterHours}), so it may be off or failing. ${setupHint}`
+    ? `The daily scheduled task last reported ${String(hours)} hours ago (limit ${String(staleAfterHours)}), so it may be off or failing. ${setupHint}`
     : undefined;
 }
 
