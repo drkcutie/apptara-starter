@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  transpilePackages: ["@repo/api-client"],
+  transpilePackages: ["@repo/api-client", "@repo/env"],
 };
 
 export default nextConfig;
