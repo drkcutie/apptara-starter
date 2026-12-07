@@ -9,6 +9,7 @@
   "dependencies": {
     "@ast-grep/cli": "0.51.3",
     "@biomejs/biome": "2.6.10",
+    "@repo/verify": "workspace:*",
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "squawk-cli": "2.75.0",

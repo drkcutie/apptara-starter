@@ -41,6 +41,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup
         with:
           rust: "true"
@@ -111,7 +113,14 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           rust: "true"
+      - run: pnpm --filter @repo/verify exec playwright install --with-deps chromium
       - run: pnpm run --if-present e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verify-evidence
+          path: artifacts/
+          retention-days: 7
 
   build-apps:
     needs: e2e-and-invariants

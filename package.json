@@ -17,7 +17,9 @@
     "seed": "SQLX_OFFLINE=true cargo run --locked -q -p api --bin seed",
     "lint": "eslint --max-warnings 0 .",
     "test:deploy": "bash .github/scripts/test-compose-prod.sh",
-    "deploy:production": "gh workflow run deploy.yml --field environment=production --ref"
+    "deploy:production": "gh workflow run deploy.yml --field environment=production --ref",
+    "verify": "node packages/verify/src/cli.ts",
+    "e2e": "bash .github/scripts/run-e2e.sh"
   },
   "devDependencies": {
     "eslint": "10.16.0",
