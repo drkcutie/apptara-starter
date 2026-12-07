@@ -35,3 +35,9 @@ services:
     depends_on:
       seed:
         condition: service_completed_successfully
+
+  web:
+    environment:
+      API_URL: http://api:8080
+    ports:
+      - "${WEB_PORT:-3000}:3000"

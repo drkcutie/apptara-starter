@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["apps/api"]
+members = ["apps/api", "crates/*"]
 
 [workspace.package]
 edition = "2024"
@@ -8,6 +8,7 @@ rust-version = "1.99.1"
 publish = false
 
 [workspace.dependencies]
+app-error = { path = "crates/app-error" }
 axum = "=0.8.9"
 chrono = { version = "=0.4.45", default-features = false, features = ["clock", "serde"] }
 http-body-util = "=0.1.5"

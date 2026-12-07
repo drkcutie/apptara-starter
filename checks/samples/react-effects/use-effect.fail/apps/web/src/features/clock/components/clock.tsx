@@ -1,0 +1,9 @@
+import { useEffect, useState } from "react";
+
+export function Clock() {
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    setNow(Date.now());
+  }, []);
+  return <p>{now}</p>;
+}

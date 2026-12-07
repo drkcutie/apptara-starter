@@ -1,0 +1,1 @@
+Unlisted markdown files are banned. Use README.md, GLOSSARY.md, an ADR in docs/adr/ or a Feature map instead, or delete the file before the daily cleanup proposes removing it.
