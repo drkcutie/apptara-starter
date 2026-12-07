@@ -47,7 +47,8 @@ function readFinding(line: string): ClippyFinding | undefined {
 }
 
 function runClippy(project: Project): ClippyFinding[] {
-  if (!existsSync(join(project.root, "Cargo.toml"))) {
+  const hasRustSource = project.files.some((file) => file.endsWith(".rs"));
+  if (!hasRustSource || !existsSync(join(project.root, "Cargo.toml"))) {
     return [];
   }
   const lockedArgs = existsSync(join(project.root, "Cargo.lock")) ? ["--locked"] : [];

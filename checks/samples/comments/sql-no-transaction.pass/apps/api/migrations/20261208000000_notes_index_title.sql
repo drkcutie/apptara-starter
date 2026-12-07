@@ -1,2 +1,4 @@
 -- no-transaction
-CREATE INDEX CONCURRENTLY notes_title_idx ON notes (title);
+SET lock_timeout = '1s';
+SET statement_timeout = '5s';
+CREATE INDEX CONCURRENTLY IF NOT EXISTS notes_title_idx ON notes (title);

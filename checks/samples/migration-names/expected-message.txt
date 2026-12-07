@@ -1,0 +1,1 @@
+Migration names other than <timestamp>_<feature>_<description>.sql for an existing Feature are banned. Use that form instead, for example 20261207000000_notes_create_table.sql for the notes Feature.
