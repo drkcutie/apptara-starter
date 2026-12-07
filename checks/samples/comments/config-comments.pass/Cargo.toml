@@ -1,0 +1,3 @@
+# workspace members live under apps/
+[workspace]
+members = ["apps/*"]
