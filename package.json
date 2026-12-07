@@ -11,6 +11,8 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "generate": "turbo run generate",
+    "check": "node checks/src/main.ts",
+    "format": "node checks/src/format.ts",
     "test:deploy": "bash .github/scripts/test-compose-prod.sh",
     "deploy:production": "gh workflow run deploy.yml --field environment=production --ref"
   },

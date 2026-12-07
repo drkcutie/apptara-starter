@@ -8,7 +8,10 @@ use tower::ServiceExt;
 
 type TestOutcome = Result<(), Box<dyn std::error::Error>>;
 
-async fn get_json(pool: PgPool, path: &str) -> Result<(StatusCode, Value), Box<dyn std::error::Error>> {
+async fn get_json(
+    pool: PgPool,
+    path: &str,
+) -> Result<(StatusCode, Value), Box<dyn std::error::Error>> {
     let response = app(pool)
         .oneshot(Request::builder().uri(path).body(Body::empty())?)
         .await?;

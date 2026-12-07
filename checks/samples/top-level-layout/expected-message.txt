@@ -1,0 +1,1 @@
+Unexpected top-level files and folders are banned. Use apps/, packages/, crates/, checks/ or docs/ instead, for example packages/<name>/ for shared code.

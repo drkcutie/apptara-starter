@@ -1,0 +1,52 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { Project } from "./project.ts";
+
+export type Violation = {
+  location: string;
+};
+
+export type Rule = {
+  id: string;
+  message: string;
+  run: (project: Project) => Violation[] | Promise<Violation[]>;
+};
+
+export type RuleFile = {
+  path: string;
+  rule: Rule | undefined;
+};
+
+function isRule(value: unknown): value is Rule {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "string" &&
+    "message" in value &&
+    typeof value.message === "string" &&
+    "run" in value &&
+    typeof value.run === "function"
+  );
+}
+
+export async function loadRuleFiles(folder: string): Promise<RuleFile[]> {
+  if (!existsSync(folder)) {
+    return [];
+  }
+  const fileNames = readdirSync(folder)
+    .filter((fileName) => fileName.endsWith(".ts"))
+    .sort();
+  return Promise.all(
+    fileNames.map(async (fileName) => {
+      const path = join(folder, fileName);
+      const exports: unknown = await import(pathToFileURL(path).href);
+      const exported =
+        typeof exports === "object" && exports !== null && "rule" in exports
+          ? exports.rule
+          : undefined;
+      return { path, rule: isRule(exported) ? exported : undefined };
+    }),
+  );
+}

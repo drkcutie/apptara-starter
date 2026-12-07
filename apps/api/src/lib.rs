@@ -9,7 +9,10 @@ use utoipa_axum::router::OpenApiRouter;
 pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 #[derive(OpenApi)]
-#[openapi(info(title = "api", description = "HTTP API for the apptara-starter web app"))]
+#[openapi(info(
+    title = "api",
+    description = "HTTP API for the apptara-starter web app"
+))]
 struct ApiDoc;
 
 fn router() -> OpenApiRouter<PgPool> {
