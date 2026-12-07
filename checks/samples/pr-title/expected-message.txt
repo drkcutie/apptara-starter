@@ -1,0 +1,1 @@
+PR titles that are not Conventional Commits are banned. Use `<type>(<scope>): <summary>` instead, for example `feat(notes): add note search`.
