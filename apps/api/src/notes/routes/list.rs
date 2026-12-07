@@ -1,7 +1,7 @@
 use app_error::{AppError, ErrorBody};
 use axum::Json;
 use axum::extract::State;
-use sqlx::PgPool;
+use database::Database;
 
 use crate::notes::model::Note;
 use crate::notes::service;
@@ -17,6 +17,6 @@ use crate::notes::service;
         (status = INTERNAL_SERVER_ERROR, description = "The Notes could not be read", body = ErrorBody)
     )
 )]
-pub async fn list_notes(State(pool): State<PgPool>) -> Result<Json<Vec<Note>>, AppError> {
-    Ok(Json(service::list_notes(&pool).await?))
+pub async fn list_notes(State(database): State<Database>) -> Result<Json<Vec<Note>>, AppError> {
+    Ok(Json(service::list_notes(&database).await?))
 }

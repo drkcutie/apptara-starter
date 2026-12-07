@@ -3,6 +3,7 @@ mod notes;
 use app_error::AppError;
 use axum::Router;
 use axum::http::{Method, Uri};
+use database::Database;
 use sqlx::PgPool;
 use utoipa::OpenApi;
 use utoipa_axum::router::OpenApiRouter;
@@ -16,7 +17,7 @@ pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 ))]
 struct ApiDoc;
 
-fn router() -> OpenApiRouter<PgPool> {
+fn router() -> OpenApiRouter<Database> {
     OpenApiRouter::with_openapi(ApiDoc::openapi()).merge(notes::router())
 }
 
@@ -29,7 +30,7 @@ pub fn app(pool: PgPool) -> Router {
         .method_not_allowed_fallback(|method: Method, uri: Uri| async move {
             AppError::method_not_allowed(&method, &uri)
         })
-        .with_state(pool)
+        .with_state(Database::new(pool))
 }
 
 pub fn openapi() -> utoipa::openapi::OpenApi {

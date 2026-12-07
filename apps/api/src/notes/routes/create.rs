@@ -3,7 +3,7 @@ use axum::Json;
 use axum::extract::State;
 use axum::extract::rejection::JsonRejection;
 use axum::http::StatusCode;
-use sqlx::PgPool;
+use database::Database;
 
 use crate::notes::model::{Note, NoteInput};
 use crate::notes::service;
@@ -23,12 +23,12 @@ use crate::notes::service;
     )
 )]
 pub async fn create_note(
-    State(pool): State<PgPool>,
+    State(database): State<Database>,
     payload: Result<Json<NoteInput>, JsonRejection>,
 ) -> Result<(StatusCode, Json<Note>), AppError> {
     let Json(input) = payload?;
     Ok((
         StatusCode::CREATED,
-        Json(service::create_note(&pool, input).await?),
+        Json(service::create_note(&database, input).await?),
     ))
 }

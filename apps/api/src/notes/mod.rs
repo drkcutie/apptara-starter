@@ -4,11 +4,11 @@ mod repo;
 mod routes;
 mod service;
 
-use sqlx::PgPool;
+use database::Database;
 use utoipa_axum::router::OpenApiRouter;
 use utoipa_axum::routes;
 
-pub(crate) fn router() -> OpenApiRouter<PgPool> {
+pub(crate) fn router() -> OpenApiRouter<Database> {
     OpenApiRouter::new()
         .routes(routes!(
             routes::list::list_notes,
