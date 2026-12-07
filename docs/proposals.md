@@ -28,4 +28,4 @@ Decisions not yet made, and ideas deliberately postponed. When an item is decide
 | CI3 | Renovate weekly dependency PRs | Over-engineering; versions are bumped by hand |
 | Q10 | Vercel for the web app | All apps deploy as containers with Docker Compose |
 | CU1 | AI review bot on every PR | Not needed |
-| LT6 | Vendoring Lauren Tan's pstack skills | Prose is weaker than checks; ideas get turned into lint instead |
+| LT6 | Vendoring the rest of Lauren Tan's pstack (its verification skills are vendored) | Prose is weaker than checks; ideas get turned into lint instead |

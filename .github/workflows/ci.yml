@@ -34,6 +34,8 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           rust: "true"
+      - run: pnpm lint
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: pnpm turbo run typecheck
 
   custom-checks:

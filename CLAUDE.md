@@ -10,10 +10,8 @@ The checks are the rules. Run them and fix what they report; each failure messag
 
 ## Guardrails
 
-Hooks in `.claude/settings.json` enforce these; when one blocks you, stop and ask the user.
+Hooks in `.claude/settings.json` lock some paths and cap repeated failing check runs; ADR 0003 (`docs/adr/0003-checks-over-prose.md`) explains why. When a hook blocks you, stop, explain the change you need, and ask the user.
 
-- **Locked paths**: lint configs, `checks/`, `.claude/settings.json`, `.claude/hooks/`, existing migrations and auth code. Explain the change you need and let the user make it.
-- **Three-failure cap**: after three consecutive failed check runs in a session, further runs are blocked. Report what fails and what you tried; the user's reply resets the count.
 - **Markdown**: answer in the conversation or the PR. Write a new markdown file only when the user asks for one.
 
 ## Setup
