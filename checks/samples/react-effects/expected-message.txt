@@ -1,0 +1,1 @@
+React effects, effect hook libraries and browser timers are banned. Use a reviewed hook from @repo/effects instead

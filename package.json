@@ -12,9 +12,12 @@
     "typecheck": "turbo run typecheck",
     "generate": "turbo run generate",
     "check": "node checks/src/main.ts",
-    "format": "node checks/src/format.ts"
+    "format": "node checks/src/format.ts",
+    "lint": "eslint --max-warnings 0 ."
   },
   "devDependencies": {
+    "eslint": "10.16.0",
+    "jiti": "2.7.0",
     "turbo": "2.11.14"
   }
 }
