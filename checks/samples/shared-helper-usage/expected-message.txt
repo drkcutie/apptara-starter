@@ -1,0 +1,1 @@
+Shared helpers used by fewer than two Features are banned. Use the one Feature that needs it instead: move the code into that Feature's folder until a second Feature needs it.

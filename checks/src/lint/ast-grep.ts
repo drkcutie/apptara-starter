@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { Project } from "../project.ts";
 import type { LintFinding } from "../rule.ts";
 
-const repoConfig = fileURLToPath(new URL("../../../sgconfig.yml", import.meta.url));
+const repoConfig = fileURLToPath(new URL("../../ast-grep/sgconfig.yml", import.meta.url));
 const scannedFile = /\.rs$/;
 
 type AstGrepMatch = {
@@ -73,6 +73,9 @@ export function runAstGrep(project: Project): LintFinding[] {
   );
   if (run.error !== undefined) {
     throw run.error;
+  }
+  if (run.status !== 0 && run.status !== 1) {
+    throw new Error(`ast-grep failed:\n${run.stdout}${run.stderr}`);
   }
   const matches: unknown = JSON.parse(run.stdout === "" ? "[]" : run.stdout);
   if (!isMatchList(matches)) {

@@ -1,0 +1,1 @@
+Database and server code in the web app is banned. Use the generated API client from @repo/api-client instead, called from the Feature's api/ folder.

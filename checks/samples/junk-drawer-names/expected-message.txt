@@ -1,0 +1,1 @@
+Junk-drawer names (utils, helpers, common, lib, misc, shared outside apps/<app>/src/shared) are banned. Use a name that says what the code does instead, for example format-date or retry.

@@ -37,7 +37,6 @@ const allowedFiles = new Set([
   "pnpm-workspace.yaml",
   "rust-toolchain.toml",
   "rustfmt.toml",
-  "sgconfig.yml",
   "turbo.json",
 ]);
 

@@ -1,0 +1,1 @@
+Database library (sqlx) use outside a Feature's repo.rs is banned. Use a function in apps/api/src/<feature>/repo.rs instead and call it from the service.

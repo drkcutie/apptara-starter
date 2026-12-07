@@ -1,30 +1,35 @@
-use sqlx::PgPool;
+use database::Database;
 use uuid::Uuid;
 
+use super::error::NotesError;
 use super::model::Note;
 
-pub async fn list_notes(pool: &PgPool) -> Result<Vec<Note>, sqlx::Error> {
+pub async fn list_notes(database: &Database) -> Result<Vec<Note>, sqlx::Error> {
     sqlx::query_as!(
         Note,
         "SELECT id, title, body, created_at FROM notes ORDER BY created_at DESC, id DESC"
     )
-    .fetch_all(pool)
+    .fetch_all(database.pool())
     .await
 }
 
-pub async fn insert_note(pool: &PgPool, title: &str, body: &str) -> Result<Note, sqlx::Error> {
+pub async fn insert_note(
+    database: &Database,
+    title: &str,
+    body: &str,
+) -> Result<Note, sqlx::Error> {
     sqlx::query_as!(
         Note,
         "INSERT INTO notes (title, body) VALUES ($1, $2) RETURNING id, title, body, created_at",
         title,
         body
     )
-    .fetch_one(pool)
+    .fetch_one(database.pool())
     .await
 }
 
 pub async fn update_note(
-    pool: &PgPool,
+    database: &Database,
     id: Uuid,
     title: &str,
     body: &str,
@@ -36,13 +41,19 @@ pub async fn update_note(
         title,
         body
     )
-    .fetch_optional(pool)
+    .fetch_optional(database.pool())
     .await
 }
 
-pub async fn delete_note(pool: &PgPool, id: Uuid) -> Result<bool, sqlx::Error> {
+pub async fn delete_note(database: &Database, id: Uuid) -> Result<bool, sqlx::Error> {
     let deleted = sqlx::query!("DELETE FROM notes WHERE id = $1", id)
-        .execute(pool)
+        .execute(database.pool())
         .await?;
     Ok(deleted.rows_affected() > 0)
+}
+
+impl From<sqlx::Error> for NotesError {
+    fn from(cause: sqlx::Error) -> Self {
+        Self::Database(Box::new(cause))
+    }
 }
