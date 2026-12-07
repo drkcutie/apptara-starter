@@ -5,7 +5,7 @@ const componentFile = /^[^/]+\.(tsx|ts)$/;
 const apiFile =
   /^(list|get|create|update|delete|read|search|send)-[a-z0-9]+(-[a-z0-9]+)*(\.test)?\.ts$/;
 const entryFiles = new Set(["index.ts", "verify.ts"]);
-const requiredParts = ["index.ts", "components/", "api/"];
+const requiredParts = ["index.ts", "components/", "api/", "verify.ts"];
 
 function partOf(insideFeature: string[]): string | undefined {
   const [first, second, ...deeper] = insideFeature;

@@ -38,14 +38,30 @@ function readSampleEnvironment(sampleProject: string): Record<string, string> {
   return parsed;
 }
 
+function commitEverything(projectRoot: string, message: string): void {
+  const git = (...args: string[]) =>
+    spawnSync(
+      "git",
+      ["-c", "user.name=checks", "-c", "user.email=checks@example.invalid", ...args],
+      { cwd: projectRoot },
+    );
+  git("add", "--all");
+  git("commit", "--quiet", "--no-gpg-sign", "--allow-empty", "--message", message);
+}
+
 function runCheck(sampleProject: string): { exitCode: number | null; output: string } {
   const projectRoot = mkdtempSync(join(tmpdir(), "check-sample-"));
   const inheritedEnvironment = Object.fromEntries(
     Object.entries(process.env).filter(([name]) => !pullRequestVariables.has(name)),
   );
   try {
-    cpSync(sampleProject, projectRoot, { recursive: true });
     spawnSync("git", ["init", "--quiet"], { cwd: projectRoot });
+    for (const commitFolder of [sampleProject, `${sampleProject}.next`]) {
+      if (existsSync(commitFolder)) {
+        cpSync(commitFolder, projectRoot, { recursive: true });
+        commitEverything(projectRoot, basename(commitFolder));
+      }
+    }
     const run = spawnSync(process.execPath, [checkEntry], {
       cwd: projectRoot,
       encoding: "utf8",
