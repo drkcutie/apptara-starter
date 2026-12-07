@@ -6,7 +6,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "generate": "openapi-typescript openapi.json --output src/schema.ts && biome format --write src/schema.ts",
+    "generate": "node scripts/generate.ts && biome format --write src/schema.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
     "openapi-typescript": "7.13.0",
     "typescript": "6.0.3"
   }
