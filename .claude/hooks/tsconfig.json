@@ -1,0 +1,7 @@
+{
+  "extends": "../../checks/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../../checks/node_modules/@types"]
+  },
+  "include": ["."]
+}

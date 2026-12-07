@@ -9,3 +9,5 @@ next-env.d.ts
 AGENTS.md
 playwright/.auth/
 .claude/worktrees/
+.claude/state/
+.claude/settings.local.json
