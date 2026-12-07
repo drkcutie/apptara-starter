@@ -8,7 +8,6 @@ export interface paths {
     };
     get: operations["listNotes"];
     put?: never;
-    /** @description Creates a Note. */
     post: operations["createNote"];
     delete?: never;
     options?: never;
@@ -24,10 +23,8 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** @description Replaces a Note's title and body. */
     put: operations["updateNote"];
     post?: never;
-    /** @description Deletes a Note. */
     delete: operations["deleteNote"];
     options?: never;
     head?: never;
@@ -100,7 +97,6 @@ export interface operations {
       };
     };
     responses: {
-      /** @description The created Note */
       201: {
         headers: {
           [name: string]: unknown;
@@ -109,7 +105,6 @@ export interface operations {
           "application/json": components["schemas"]["Note"];
         };
       };
-      /** @description The request body is not a Note */
       400: {
         headers: {
           [name: string]: unknown;
@@ -118,7 +113,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description The Note has no title */
       422: {
         headers: {
           [name: string]: unknown;
@@ -127,7 +121,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description The Note could not be saved */
       500: {
         headers: {
           [name: string]: unknown;
@@ -143,7 +136,6 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
-        /** @description The Note's id */
         id: string;
       };
       cookie?: never;
@@ -154,7 +146,6 @@ export interface operations {
       };
     };
     responses: {
-      /** @description The updated Note */
       200: {
         headers: {
           [name: string]: unknown;
@@ -163,7 +154,6 @@ export interface operations {
           "application/json": components["schemas"]["Note"];
         };
       };
-      /** @description The id or request body is malformed */
       400: {
         headers: {
           [name: string]: unknown;
@@ -172,7 +162,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description No Note has this id */
       404: {
         headers: {
           [name: string]: unknown;
@@ -181,7 +170,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description The Note has no title */
       422: {
         headers: {
           [name: string]: unknown;
@@ -190,7 +178,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description The Note could not be saved */
       500: {
         headers: {
           [name: string]: unknown;
@@ -206,21 +193,18 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
-        /** @description The Note's id */
         id: string;
       };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description The Note was deleted */
       204: {
         headers: {
           [name: string]: unknown;
         };
         content?: never;
       };
-      /** @description The id is malformed */
       400: {
         headers: {
           [name: string]: unknown;
@@ -229,7 +213,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description No Note has this id */
       404: {
         headers: {
           [name: string]: unknown;
@@ -238,7 +221,6 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
-      /** @description The Note could not be deleted */
       500: {
         headers: {
           [name: string]: unknown;
