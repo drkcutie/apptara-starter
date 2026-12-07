@@ -32,7 +32,9 @@ async function lintProject(project: Project): Promise<LintFinding[]> {
   if (files.length === 0) {
     return [];
   }
-  const filesWithoutTsconfig = files.filter((file) => !hasTsconfigAbove(project.root, file));
+  const filesWithoutTsconfig = files
+    .filter((file) => !hasTsconfigAbove(project.root, file))
+    .map((file) => file.replace(/[[\]()*?{}!+@]/g, "\\$&"));
   const projectService: Linter.ParserOptions = {
     projectService: { allowDefaultProject: filesWithoutTsconfig },
     tsconfigRootDir: project.root,
