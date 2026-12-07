@@ -12,12 +12,14 @@
   "dependencies": {
     "@repo/api-client": "workspace:*",
     "@repo/env": "workspace:*",
+    "@repo/ui": "workspace:*",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
     "@repo/verify": "workspace:*",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",

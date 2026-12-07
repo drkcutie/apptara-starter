@@ -1,1 +1,1 @@
-export { readSettings } from "./read-settings";
+export { readSettings } from "./read-settings.ts";
