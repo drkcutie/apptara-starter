@@ -1,0 +1,8 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["dom", "ES2024"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src", "vitest.config.ts"]
+}

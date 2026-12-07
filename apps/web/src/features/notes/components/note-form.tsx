@@ -1,4 +1,5 @@
 import type { Note } from "@repo/api-client";
+import { Button } from "@repo/ui";
 
 export type NoteFormAction = (formData: FormData) => Promise<void>;
 
@@ -22,7 +23,7 @@ export function NoteForm({
         Body
         <textarea name="body" defaultValue={note?.body} />
       </label>
-      <button type="submit">{submitLabel}</button>
+      <Button type="submit">{submitLabel}</Button>
     </form>
   );
 }

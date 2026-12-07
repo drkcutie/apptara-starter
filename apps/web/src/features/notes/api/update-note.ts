@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { getApiClient } from "./get-api-client";
-import { readNoteId, readNoteInput } from "./read-note-form";
+import { readNoteId, readNoteInput } from "../components/note-form-data";
 
 export async function updateNote(formData: FormData): Promise<void> {
   const apiClient = await getApiClient();

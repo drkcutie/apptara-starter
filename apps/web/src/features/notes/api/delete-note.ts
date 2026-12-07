@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { getApiClient } from "./get-api-client";
-import { readNoteId } from "./read-note-form";
+import { readNoteId } from "../components/note-form-data";
 
 export async function deleteNote(formData: FormData): Promise<void> {
   const apiClient = await getApiClient();

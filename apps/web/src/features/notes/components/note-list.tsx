@@ -1,4 +1,5 @@
 import type { Note } from "@repo/api-client";
+import { Button } from "@repo/ui";
 import { NoteForm, type NoteFormAction } from "./note-form";
 
 export function NoteList({
@@ -25,7 +26,7 @@ export function NoteList({
           </details>
           <form action={onDelete}>
             <input type="hidden" name="id" value={note.id} />
-            <button type="submit">Delete</button>
+            <Button type="submit">Delete</Button>
           </form>
         </li>
       ))}
