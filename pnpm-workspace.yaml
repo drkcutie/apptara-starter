@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - checks
 
 saveExact: true
 engineStrict: true

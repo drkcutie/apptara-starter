@@ -10,7 +10,9 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "generate": "turbo run generate"
+    "generate": "turbo run generate",
+    "check": "node checks/src/main.ts",
+    "format": "node checks/src/format.ts"
   },
   "devDependencies": {
     "turbo": "2.11.14"

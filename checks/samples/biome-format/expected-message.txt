@@ -1,0 +1,1 @@
+Unformatted TypeScript and JavaScript are banned. Use `pnpm format` instead, which rewrites the file with Biome.
