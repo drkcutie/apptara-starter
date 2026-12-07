@@ -30,6 +30,7 @@ dependencies = [
 name = "api"
 version = "0.1.0"
 dependencies = [
+ "app-error",
  "axum",
  "chrono",
  "http-body-util",
@@ -43,6 +44,16 @@ dependencies = [
  "utoipa",
  "utoipa-axum",
  "uuid",
+]
+
+[[package]]
+name = "app-error"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "tracing",
+ "utoipa",
 ]
 
 [[package]]

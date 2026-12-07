@@ -1,0 +1,15 @@
+"use server";
+
+import { refresh } from "next/cache";
+import { getApiClient } from "./get-api-client";
+import { readNoteId } from "./read-note-form";
+
+export async function deleteNote(formData: FormData): Promise<void> {
+  const { error } = await getApiClient().DELETE("/notes/{id}", {
+    params: { path: { id: readNoteId(formData) } },
+  });
+  if (error) {
+    throw new Error(`Deleting the note failed: ${error.message}`);
+  }
+  refresh();
+}
