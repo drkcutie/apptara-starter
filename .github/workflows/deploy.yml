@@ -1,0 +1,112 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy the selected ref to
+        type: choice
+        options: [production, staging]
+        default: production
+
+concurrency:
+  group: deploy-${{ inputs.environment || 'staging' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      repository: ${{ steps.names.outputs.repository }}
+    steps:
+      - name: Require a release tag for production
+        if: inputs.environment == 'production' && github.ref_type != 'tag'
+        run: |
+          echo "::error::Production deploys run from a release tag: pnpm run deploy:production v1.2.3"
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: names
+        run: echo "repository=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          tags: ${{ steps.names.outputs.repository }}-api:${{ github.sha }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: true
+          tags: ${{ steps.names.outputs.repository }}-web:${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+
+  deploy:
+    needs: images
+    runs-on: ubuntu-24.04
+    environment:
+      name: ${{ inputs.environment || 'staging' }}
+      url: https://${{ vars.SITE_ADDRESS }}
+    permissions:
+      contents: read
+      packages: read
+    env:
+      DEPLOY_TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Write the server environment file
+        env:
+          POSTGRES_USER: ${{ vars.POSTGRES_USER }}
+          POSTGRES_DB: ${{ vars.POSTGRES_DB }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
+          IMAGE_REPOSITORY: ${{ needs.images.outputs.repository }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          printf '%s\n' \
+            "POSTGRES_USER=$POSTGRES_USER" \
+            "POSTGRES_DB=$POSTGRES_DB" \
+            "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" \
+            "DATABASE_URL=$DATABASE_URL" \
+            "SITE_ADDRESS=$SITE_ADDRESS" \
+            "IMAGE_REPOSITORY=$IMAGE_REPOSITORY" \
+            "IMAGE_TAG=$IMAGE_TAG" \
+            | ssh "$DEPLOY_TARGET" "mkdir -p '$DEPLOY_PATH' && umask 077 && cat > '$DEPLOY_PATH/.env'"
+      - name: Copy the Compose files
+        run: scp compose.yml compose.prod.yml Caddyfile "$DEPLOY_TARGET:$DEPLOY_PATH/"
+      - name: Pull images and start the stack
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' "$GHCR_TOKEN" | ssh "$DEPLOY_TARGET" "docker login ghcr.io --username '$GHCR_USER' --password-stdin"
+          ssh "$DEPLOY_TARGET" "cd '$DEPLOY_PATH' && docker compose -f compose.yml -f compose.prod.yml pull --quiet; pulled=\$?; docker logout ghcr.io; test \$pulled -eq 0"
+          ssh "$DEPLOY_TARGET" "cd '$DEPLOY_PATH' && docker compose -f compose.yml -f compose.prod.yml up --detach --wait --wait-timeout 300 --remove-orphans"

@@ -1,15 +1,39 @@
-import { findLintViolations } from "../eslint.ts";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { eslintRule } from "../eslint-rule.ts";
+import { tsBooleanPrefixConfig, tsBooleanPrefixMessage } from "../eslint/naming.ts";
 import type { Rule } from "../rule.ts";
+
+const typeScriptFile = /\.(ts|tsx|mts|cts)$/;
+
+function hasTsconfigAbove(root: string, file: string): boolean {
+  let folder = dirname(file);
+  while (folder !== ".") {
+    if (existsSync(join(root, folder, "tsconfig.json"))) {
+      return true;
+    }
+    folder = dirname(folder);
+  }
+  return existsSync(join(root, "tsconfig.json"));
+}
 
 export const rule: Rule = {
   id: "ts-boolean-prefix",
-  message:
-    "Boolean variables without an is, has, can or should prefix are banned. Use a prefixed name instead, for example isLoading instead of loading.",
-  run: (project) =>
-    findLintViolations(
-      project,
-      (lintMessage) =>
-        lintMessage.ruleId === "@typescript-eslint/naming-convention" &&
-        lintMessage.messageId === "missingAffix",
-    ),
+  message: tsBooleanPrefixMessage,
+  run: (project) => {
+    const filesWithoutTsconfig = project.files
+      .filter((file) => typeScriptFile.test(file) && !hasTsconfigAbove(project.root, file))
+      .map((file) => file.replace(/[[\]()*?{}!+@]/g, "\\$&"));
+    const typeAwareConfig = tsBooleanPrefixConfig.map((config) => ({
+      ...config,
+      languageOptions: {
+        ...config.languageOptions,
+        parserOptions: {
+          projectService: { allowDefaultProject: filesWithoutTsconfig },
+          tsconfigRootDir: project.root,
+        },
+      },
+    }));
+    return eslintRule(rule.id, rule.message, typeAwareConfig).run(project);
+  },
 };
