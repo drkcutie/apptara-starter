@@ -8,7 +8,7 @@
     },
     "@repo/api-client#generate": {
       "dependsOn": ["api#openapi"],
-      "inputs": ["openapi.json"],
+      "inputs": ["openapi.json", "scripts/**"],
       "outputs": ["src/schema.ts"]
     },
     "generate": {},
