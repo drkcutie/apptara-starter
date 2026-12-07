@@ -17,6 +17,6 @@ use crate::notes::service;
         (status = INTERNAL_SERVER_ERROR, description = "The Notes could not be read", body = ErrorBody)
     )
 )]
-pub async fn list_notes(State(pool): State<PgPool>) -> Result<Json<Vec<Note>>, AppError> {
+pub async fn handle(State(pool): State<PgPool>) -> Result<Json<Vec<Note>>, AppError> {
     Ok(Json(service::list_notes(&pool).await?))
 }

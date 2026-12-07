@@ -21,7 +21,7 @@ use crate::notes::service;
         (status = INTERNAL_SERVER_ERROR, description = "The Note could not be deleted", body = ErrorBody)
     )
 )]
-pub async fn delete_note(
+pub async fn handle(
     State(pool): State<PgPool>,
     id: Result<Path<Uuid>, PathRejection>,
 ) -> Result<StatusCode, AppError> {

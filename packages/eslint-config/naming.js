@@ -32,6 +32,12 @@ export const naming = [
         },
         { selector: "typeLike", format: ["PascalCase"] },
         {
+          selector: "objectLiteralProperty",
+          format: ["camelCase", "PascalCase", "UPPER_CASE"],
+          leadingUnderscore: "forbid",
+          trailingUnderscore: "forbid",
+        },
+        {
           selector: ["objectLiteralProperty", "typeProperty"],
           modifiers: ["requiresQuotes"],
           format: null,

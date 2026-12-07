@@ -11,7 +11,7 @@ function submittedFields(action: ReturnType<typeof vi.fn>): Record<string, FormD
 
 describe("NoteForm", () => {
   it("submits the typed title and body", async () => {
-    const action = vi.fn(async (_formData: FormData) => {});
+    const action = vi.fn<(formData: FormData) => Promise<void>>(async () => {});
     render(<NoteForm action={action} submitLabel="Add note" />);
 
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Groceries" } });
@@ -23,7 +23,7 @@ describe("NoteForm", () => {
   });
 
   it("starts from an existing Note and submits its id with the changes", async () => {
-    const action = vi.fn(async (_formData: FormData) => {});
+    const action = vi.fn<(formData: FormData) => Promise<void>>(async () => {});
     render(
       <NoteForm
         action={action}
@@ -50,7 +50,12 @@ describe("NoteForm", () => {
   });
 
   it("requires a title before submitting", () => {
-    render(<NoteForm action={vi.fn(async (_formData: FormData) => {})} submitLabel="Add note" />);
+    render(
+      <NoteForm
+        action={vi.fn<(formData: FormData) => Promise<void>>(async () => {})}
+        submitLabel="Add note"
+      />,
+    );
 
     expect(screen.getByLabelText("Title")).toHaveProperty("required", true);
   });

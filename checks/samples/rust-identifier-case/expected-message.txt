@@ -1,0 +1,1 @@
+Rust names that break Rust casing are banned. Use snake_case for functions, variables and modules, UpperCamelCase for types and SCREAMING_SNAKE_CASE for constants instead, for example fn list_notes instead of fn listNotes.

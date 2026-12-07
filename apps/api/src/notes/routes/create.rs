@@ -22,7 +22,7 @@ use crate::notes::service;
         (status = INTERNAL_SERVER_ERROR, description = "The Note could not be saved", body = ErrorBody)
     )
 )]
-pub async fn create_note(
+pub async fn handle(
     State(pool): State<PgPool>,
     payload: Result<Json<NoteInput>, JsonRejection>,
 ) -> Result<(StatusCode, Json<Note>), AppError> {

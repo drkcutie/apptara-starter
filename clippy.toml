@@ -1,0 +1,1 @@
+disallowed-names = ["data", "temp", "tmp", "result", "results", "item", "items", "info", "stuff", "obj", "val", "foo", "baz", "quux"]
