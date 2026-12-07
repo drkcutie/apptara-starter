@@ -8,22 +8,46 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SQLX_OFFLINE: "true"
+  DATABASE_URL: postgres://apptara:apptara@localhost:5432/apptara
+
 jobs:
-  check:
+  format:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: rustup show active-toolchain || rustup toolchain install
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: package.json
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm turbo run typecheck test --filter=@repo/checks
+          rust: "true"
+      - run: pnpm check --only biome-format,rustfmt
 
-  api:
+  lint-and-types:
+    needs: format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/setup
+        with:
+          rust: "true"
+      - run: pnpm turbo run typecheck
+
+  custom-checks:
+    needs: lint-and-types
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/setup
+        with:
+          rust: "true"
+      - run: pnpm check
+
+  generated-code:
+    needs: custom-checks
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -40,30 +64,68 @@ jobs:
           --health-timeout 5s
           --health-retries 30
     env:
-      SQLX_OFFLINE: "true"
-      DATABASE_URL: postgres://apptara:apptara@localhost:5432/apptara
+      SQLX_OFFLINE: "false"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: ./.github/actions/setup
+        with:
+          rust: "true"
+      - run: cargo install sqlx-cli@0.9.1 --locked --no-default-features --features rustls,postgres
+      - run: cargo sqlx migrate run --source apps/api/migrations
+      - run: pnpm check:generated
+
+  tests:
+    needs: generated-code
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:19.0-trixie
+        env:
+          POSTGRES_USER: apptara
+          POSTGRES_PASSWORD: apptara
+          POSTGRES_DB: apptara
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U apptara -d apptara"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/setup
+        with:
+          rust: "true"
       - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6
         with:
           tool: cargo-nextest@0.9.152
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version-file: package.json
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run build test --filter=api
+      - run: pnpm turbo run test
 
-  web:
+  e2e-and-invariants:
+    needs: tests
+    runs-on: ubuntu-24.04
+    env:
+      COMPOSE_PROJECT_NAME: ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/setup
+        with:
+          rust: "true"
+      - run: pnpm run --if-present e2e
+
+  build-apps:
+    needs: e2e-and-invariants
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: package.json
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run typecheck test build --filter=web --filter=@repo/api-client --filter=@repo/env
+          rust: "true"
+      - run: pnpm turbo run build
+
+  compose-prod:
+    needs: tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: bash .github/scripts/test-compose-prod.sh

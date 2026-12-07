@@ -2,7 +2,7 @@ use app_error::{AppError, ErrorBody};
 use axum::extract::rejection::PathRejection;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use sqlx::PgPool;
+use database::Database;
 use uuid::Uuid;
 
 use crate::notes::service;
@@ -23,10 +23,10 @@ use crate::notes::service;
     )
 )]
 pub async fn delete_note(
-    State(pool): State<PgPool>,
+    State(database): State<Database>,
     id: Result<Path<Uuid>, PathRejection>,
 ) -> Result<StatusCode, AppError> {
     let Path(id) = id?;
-    service::delete_note(&pool, id).await?;
+    service::delete_note(&database, id).await?;
     Ok(StatusCode::NO_CONTENT)
 }

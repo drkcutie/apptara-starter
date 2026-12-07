@@ -1,0 +1,1 @@
+Deep imports into a Feature or package are banned. Use the public entry instead: @/features/<feature> for a Feature or @repo/<package> for a package.

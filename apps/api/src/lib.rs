@@ -5,6 +5,7 @@ use auth::{TokenVerifier, require_identity};
 use axum::Router;
 use axum::http::{Method, Uri};
 use axum::middleware::from_fn_with_state;
+use database::Database;
 use sqlx::PgPool;
 use utoipa::openapi::security::{HttpAuthScheme, HttpBuilder, SecurityScheme};
 use utoipa::{Modify, OpenApi};
@@ -42,7 +43,7 @@ impl Modify for BearerToken {
     }
 }
 
-fn router() -> OpenApiRouter<PgPool> {
+fn router() -> OpenApiRouter<Database> {
     OpenApiRouter::with_openapi(ApiDoc::openapi()).merge(notes::router())
 }
 
@@ -56,7 +57,7 @@ pub fn app(pool: PgPool, verifier: TokenVerifier) -> Router {
         .method_not_allowed_fallback(|method: Method, uri: Uri| async move {
             AppError::method_not_allowed(&method, &uri)
         })
-        .with_state(pool)
+        .with_state(Database::new(pool))
 }
 
 pub fn openapi() -> utoipa::openapi::OpenApi {

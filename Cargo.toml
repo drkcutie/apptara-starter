@@ -10,6 +10,7 @@ publish = false
 [workspace.dependencies]
 app-error = { path = "crates/app-error" }
 auth = { path = "crates/auth" }
+database = { path = "crates/database" }
 dev-issuer = { path = "crates/dev-issuer" }
 settings = { path = "crates/settings" }
 axum = "=0.8.9"

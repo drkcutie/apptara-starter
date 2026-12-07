@@ -2,7 +2,7 @@ use app_error::{AppError, ErrorBody};
 use axum::Json;
 use axum::extract::rejection::{JsonRejection, PathRejection};
 use axum::extract::{Path, State};
-use sqlx::PgPool;
+use database::Database;
 use uuid::Uuid;
 
 use crate::notes::model::{Note, NoteInput};
@@ -26,11 +26,11 @@ use crate::notes::service;
     )
 )]
 pub async fn update_note(
-    State(pool): State<PgPool>,
+    State(database): State<Database>,
     id: Result<Path<Uuid>, PathRejection>,
     payload: Result<Json<NoteInput>, JsonRejection>,
 ) -> Result<Json<Note>, AppError> {
     let Path(id) = id?;
     let Json(input) = payload?;
-    Ok(Json(service::update_note(&pool, id, input).await?))
+    Ok(Json(service::update_note(&database, id, input).await?))
 }

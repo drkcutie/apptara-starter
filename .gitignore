@@ -8,3 +8,4 @@ next-env.d.ts
 .env.local
 AGENTS.md
 playwright/.auth/
+.claude/worktrees/

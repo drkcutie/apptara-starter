@@ -13,6 +13,14 @@ fn describes_list_notes_endpoint() -> Result<(), Box<dyn std::error::Error>> {
         json!({ "type": "array", "items": { "$ref": "#/components/schemas/Note" } })
     );
     assert_eq!(
+        document["paths"]["/notes"]["get"]["description"],
+        json!("Lists every Note, newest first.")
+    );
+    assert_eq!(
+        document["paths"]["/notes"]["get"]["responses"]["200"]["description"],
+        json!("All Notes, newest first")
+    );
+    assert_eq!(
         document["components"]["schemas"]["Note"]["required"],
         json!(["id", "title", "body", "createdAt"])
     );

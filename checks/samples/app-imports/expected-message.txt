@@ -1,0 +1,1 @@
+Imports from one app into another app, or from a package into an app, are banned. Use a package under packages/ that both sides depend on instead, such as the generated @repo/api-client.

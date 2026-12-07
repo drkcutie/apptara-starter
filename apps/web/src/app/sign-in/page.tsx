@@ -1,15 +1,16 @@
-import { SignInForm, signIn } from "@/features/accounts";
+import {
+  createSession,
+  readSignInFailure,
+  SignInForm,
+  type SignInSearchParams,
+} from "@/features/accounts";
 
-export default async function SignInPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const { failed } = await searchParams;
+export default async function SignInPage({ searchParams }: { searchParams: SignInSearchParams }) {
+  const hasFailed = await readSignInFailure(searchParams);
   return (
     <main>
       <h1>Sign in</h1>
-      <SignInForm action={signIn} hasFailed={failed !== undefined} />
+      <SignInForm action={createSession} hasFailed={hasFailed} />
     </main>
   );
 }

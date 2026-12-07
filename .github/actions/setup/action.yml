@@ -1,0 +1,19 @@
+name: Setup
+description: Installs the pinned Node.js, pnpm and workspace dependencies, and optionally the Rust toolchain.
+inputs:
+  rust:
+    description: Install the Rust toolchain from rust-toolchain.toml.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - if: inputs.rust == 'true'
+      shell: bash
+      run: rustup show active-toolchain || rustup toolchain install
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      with:
+        node-version-file: package.json
+        cache: pnpm
+    - shell: bash
+      run: pnpm install --frozen-lockfile

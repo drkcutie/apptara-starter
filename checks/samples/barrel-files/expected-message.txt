@@ -1,0 +1,1 @@
+Barrel files are banned. Use an import of the file that defines the code instead; only features/<feature>/index.ts may re-export.
