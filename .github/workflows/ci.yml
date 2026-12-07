@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:19.0-trixie
+        env:
+          POSTGRES_USER: apptara
+          POSTGRES_PASSWORD: apptara
+          POSTGRES_DB: apptara
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U apptara -d apptara"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      SQLX_OFFLINE: "true"
+      DATABASE_URL: postgres://apptara:apptara@localhost:5432/apptara
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6
+        with:
+          tool: cargo-nextest@0.9.152
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build test --filter=api
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run typecheck test build --filter=web --filter=@repo/api-client
