@@ -1,0 +1,1 @@
+Quoted and non-snake_case table names are banned. Use unquoted snake_case instead, for example CREATE TABLE note_tags.

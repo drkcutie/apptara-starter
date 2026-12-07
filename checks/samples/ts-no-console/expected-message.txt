@@ -1,1 +1,1 @@
-`console` is banned. Use the logger from `@repo/logger` instead, for example `logger.info("note saved", { noteId })`.
+`console` is banned. Use `log` from `@repo/logger` instead, for example `log("info", "note saved", { noteId })`.

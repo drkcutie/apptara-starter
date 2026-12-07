@@ -1,0 +1,1 @@
+Package, crate and app names that do not match their folder are banned. Use @repo/<folder> for packages/ and checks/, and the kebab-case folder name for apps/ and crates/ instead, for example packages/logger as @repo/logger.

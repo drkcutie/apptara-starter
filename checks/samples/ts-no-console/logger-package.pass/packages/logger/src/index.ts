@@ -1,3 +1,3 @@
-export function info(message: string): void {
+export function log(message: string): void {
   console.info(message);
 }

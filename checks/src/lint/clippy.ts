@@ -16,16 +16,6 @@ const levelFlags = new Map([
 
 type LintLevel = { name: string; flag: string; priority: number };
 
-type CompilerMessage = {
-  reason: "compiler-message";
-  message: {
-    message: string;
-    code: { code: string } | null;
-    level: string;
-    spans: { file_name: string; line_start: number; column_start: number; is_primary: boolean }[];
-  };
-};
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -73,31 +63,25 @@ function toolchainEnvironment(): Record<string, string> {
     : {};
 }
 
-function isCompilerMessage(value: unknown): value is CompilerMessage {
-  return (
-    isRecord(value) &&
-    value.reason === "compiler-message" &&
-    isRecord(value.message) &&
-    Array.isArray(value.message.spans)
-  );
-}
-
-function parseJsonLine(line: string): unknown {
-  return line.startsWith("{") ? JSON.parse(line) : undefined;
-}
-
-function toFinding(project: Project, compiled: CompilerMessage): LintFinding | undefined {
-  const { message } = compiled;
-  const span = message.spans.find((candidate) => candidate.is_primary);
-  if (span === undefined) {
+function readFinding(project: Project, line: string): LintFinding | undefined {
+  const parsed: unknown = line.startsWith("{") ? JSON.parse(line) : undefined;
+  if (!isRecord(parsed) || parsed.reason !== "compiler-message" || !isRecord(parsed.message)) {
     return undefined;
   }
-  const file = isAbsolute(span.file_name) ? relative(project.root, span.file_name) : span.file_name;
+  const { code, spans, message } = parsed.message;
+  const primarySpan: unknown = Array.isArray(spans)
+    ? spans.find((span) => isRecord(span) && span.is_primary === true)
+    : undefined;
+  if (!isRecord(primarySpan) || typeof primarySpan.file_name !== "string") {
+    return undefined;
+  }
+  const fileName = primarySpan.file_name;
+  const file = isAbsolute(fileName) ? relative(project.root, fileName) : fileName;
   return {
     tool: "clippy",
-    code: message.code?.code ?? null,
-    text: message.message,
-    location: `${file}:${String(span.line_start)}:${String(span.column_start)}`,
+    code: isRecord(code) && typeof code.code === "string" ? code.code : null,
+    text: typeof message === "string" ? message : "",
+    location: `${file}:${String(primarySpan.line_start)}:${String(primarySpan.column_start)}`,
   };
 }
 
@@ -137,9 +121,7 @@ export function runClippy(project: Project): LintFinding[] {
   const checkedFiles = new Set(project.files);
   const findings = run.stdout
     .split("\n")
-    .map(parseJsonLine)
-    .filter(isCompilerMessage)
-    .flatMap((compiled) => toFinding(project, compiled) ?? [])
+    .flatMap((line) => readFinding(project, line) ?? [])
     .filter((finding) => checkedFiles.has(finding.location.split(":")[0] ?? ""));
   if (run.status !== 0 && findings.length === 0) {
     return [{ tool: "clippy", code: null, text: run.stderr.trim(), location: "Cargo.toml" }];

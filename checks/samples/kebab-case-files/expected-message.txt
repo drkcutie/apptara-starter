@@ -1,0 +1,1 @@
+Files and folders not named in kebab-case are banned. Use kebab-case instead, for example note-list.tsx instead of NoteList.tsx; Next.js route folders such as [noteId] and (group) are allowed.

@@ -3,6 +3,7 @@ import { ESLint, type Linter } from "eslint";
 import tseslint from "typescript-eslint";
 import type { Project } from "../project.ts";
 import type { LintFinding } from "../rule.ts";
+import { filesWithoutTsconfig, typeAwareParserOptions } from "../type-aware.ts";
 
 const repoConfig = new URL("../../../eslint.config.ts", import.meta.url);
 const lintedFile = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/;
@@ -29,7 +30,14 @@ async function loadRepoConfig(): Promise<Linter.Config[]> {
   return config;
 }
 
-function lint(project: Project, config: Linter.Config[], files: string[]) {
+async function lint(
+  project: Project,
+  config: Linter.Config[],
+  files: string[],
+): Promise<ESLint.LintResult[]> {
+  if (files.length === 0) {
+    return [];
+  }
   const eslint = new ESLint({
     cwd: project.root,
     overrideConfigFile: true,
@@ -51,15 +59,21 @@ export async function runEslint(project: Project): Promise<LintFinding[]> {
   if (files.length === 0) {
     return [];
   }
-  const config = await loadRepoConfig();
-  const typedResults = await lint(project, config, files);
-  const untypedFiles = typedResults
-    .filter(isOutsideTsconfig)
-    .map((lintResult) => lintResult.filePath);
-  const untypedResults =
-    untypedFiles.length === 0
-      ? []
-      : await lint(project, [...config, ...withoutTypeInformation], untypedFiles);
+  const config = [
+    ...(await loadRepoConfig()),
+    { languageOptions: { parserOptions: typeAwareParserOptions(project) } },
+  ];
+  const outsideTsconfigs = new Set(filesWithoutTsconfig(project));
+  const typedResults = await lint(
+    project,
+    config,
+    files.filter((file) => !outsideTsconfigs.has(file)),
+  );
+  const untypedFiles = [
+    ...outsideTsconfigs,
+    ...typedResults.filter(isOutsideTsconfig).map((lintResult) => lintResult.filePath),
+  ];
+  const untypedResults = await lint(project, [...config, ...withoutTypeInformation], untypedFiles);
   const lintResults = [
     ...typedResults.filter((lintResult) => !isOutsideTsconfig(lintResult)),
     ...untypedResults,

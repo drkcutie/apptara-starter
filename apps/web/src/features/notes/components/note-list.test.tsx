@@ -73,9 +73,11 @@ describe("NoteList", () => {
     const onUpdate = noAction();
     render(<NoteList notes={notes} onUpdate={onUpdate} onDelete={noAction()} />);
 
-    const item = within(noteItem("Second note"));
-    fireEvent.change(item.getByLabelText("Title"), { target: { value: "Second note, edited" } });
-    fireEvent.click(item.getByRole("button", { name: "Save" }));
+    const secondNote = within(noteItem("Second note"));
+    fireEvent.change(secondNote.getByLabelText("Title"), {
+      target: { value: "Second note, edited" },
+    });
+    fireEvent.click(secondNote.getByRole("button", { name: "Save" }));
 
     await waitFor(() => {
       expect(onUpdate).toHaveBeenCalledOnce();

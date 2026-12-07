@@ -1,3 +1,4 @@
+disallowed-names = ["data", "temp", "tmp", "result", "results", "item", "items", "info", "stuff", "obj", "val", "foo", "baz", "quux"]
 disallowed-methods = [
   { path = "std::thread::sleep", reason = "sleeps hide timing bugs; await a signal for the condition instead" },
   { path = "tokio::time::sleep", reason = "sleeps hide timing bugs; await a signal for the condition instead", allow-invalid = true },

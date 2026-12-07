@@ -189,12 +189,12 @@ function typescript(kind: ts.ScriptKind): Language {
 }
 
 const rust: Language = {
-  findComments: (_file, text) => findRustComments(text),
+  findComments: (file, text) => findRustComments(text),
   isAllowed: (comment) => slashExternal.test(comment.text),
 };
 
 const sql: Language = {
-  findComments: (_file, text) => findSqlComments(text),
+  findComments: (file, text) => findSqlComments(text),
   isAllowed: (comment) =>
     dashExternal.test(comment.text) || (comment.start === 0 && comment.text === sqlxNoTransaction),
 };

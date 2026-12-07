@@ -4,7 +4,7 @@ import type { Rule } from "../rule.ts";
 const fixTitle = /^fix(\([a-z0-9-]+\))?!?:/;
 const testFileName = /\.(test|spec)\.[cm]?[jt]sx?$/;
 const testFolders = new Set(["test", "tests", "__tests__", "e2e"]);
-const checkFolders = ["checks/", "packages/eslint-config/"];
+const checkFolders = ["checks/"];
 const checkFiles = new Set(["clippy.toml", "sgconfig.yml"]);
 
 function changesTestOrCheck(file: string): boolean {
