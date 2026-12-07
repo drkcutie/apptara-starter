@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "bash scripts/dev.sh",
     "build": "cargo build --release --locked -p api",
-    "test": "cargo nextest run --locked --workspace",
+    "test": "DATABASE_URL=\"${DATABASE_URL:-postgres://apptara:apptara@localhost:${DATABASE_PORT:-5432}/apptara}\" SQLX_OFFLINE=\"${SQLX_OFFLINE:-true}\" cargo nextest run --locked --workspace",
     "typecheck": "cargo clippy --locked --workspace --all-targets -- -D warnings",
     "openapi": "cargo run --locked -q -p api --bin openapi -- ../../packages/api-client/openapi.json"
   }
