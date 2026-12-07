@@ -21,6 +21,7 @@ use crate::notes::service;
         (status = BAD_REQUEST, description = "The id or request body is malformed", body = ErrorBody),
         (status = NOT_FOUND, description = "No Note has this id", body = ErrorBody),
         (status = UNPROCESSABLE_ENTITY, description = "The Note has no title", body = ErrorBody),
+        (status = UNAUTHORIZED, description = "The request has no valid bearer token", body = ErrorBody),
         (status = INTERNAL_SERVER_ERROR, description = "The Note could not be saved", body = ErrorBody)
     )
 )]

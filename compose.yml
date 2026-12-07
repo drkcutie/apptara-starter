@@ -35,6 +35,9 @@ services:
     environment:
       - DATABASE_URL
       - API_PORT
+      - AUTH_JWKS_URL
+      - AUTH_ISSUER
+      - AUTH_AUDIENCE
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -46,6 +49,7 @@ services:
     init: true
     environment:
       - API_URL
+      - AUTH_SIGN_IN_URL
     healthcheck:
       test: ["CMD", "node", "--eval", "fetch('http://127.0.0.1:3000/notes').then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"]
       interval: 5s

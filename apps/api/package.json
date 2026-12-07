@@ -4,8 +4,8 @@
   "scripts": {
     "dev": "docker compose -f ../../compose.yml -f ../../compose.dev.yml up --build api",
     "build": "cargo build --release --locked -p api",
-    "test": "cargo nextest run --locked -p api",
-    "typecheck": "cargo clippy --locked -p api --all-targets -- -D warnings",
+    "test": "cargo nextest run --locked --workspace",
+    "typecheck": "cargo clippy --locked --workspace --all-targets -- -D warnings",
     "openapi": "cargo run --locked -q -p api --bin openapi -- ../../packages/api-client/openapi.json"
   }
 }

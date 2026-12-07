@@ -39,15 +39,8 @@ export function scanWithAstGrep(root: string, ruleId: string, files: string[]): 
     return [];
   }
   const run = spawnSync(
-    process.execPath,
-    [
-      astGrepBinary,
-      "scan",
-      `--config=${astGrepConfig}`,
-      `--filter=^${ruleId}$`,
-      "--json=compact",
-      ...files,
-    ],
+    astGrepBinary,
+    ["scan", `--config=${astGrepConfig}`, `--filter=^${ruleId}$`, "--json=compact", ...files],
     { cwd: root, encoding: "utf8" },
   );
   if (run.error !== undefined) {

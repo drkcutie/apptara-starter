@@ -30,6 +30,16 @@
               }
             }
           },
+          "401": {
+            "description": "The request has no valid bearer token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "The Notes could not be read",
             "content": {
@@ -71,6 +81,16 @@
           },
           "400": {
             "description": "The request body is not a Note",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request has no valid bearer token",
             "content": {
               "application/json": {
                 "schema": {
@@ -152,6 +172,16 @@
               }
             }
           },
+          "401": {
+            "description": "The request has no valid bearer token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "No Note has this id",
             "content": {
@@ -208,6 +238,16 @@
           },
           "400": {
             "description": "The id is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request has no valid bearer token",
             "content": {
               "application/json": {
                 "schema": {
@@ -293,6 +333,18 @@
           }
         }
       }
+    },
+    "securitySchemes": {
+      "bearerToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "bearerToken": []
+    }
+  ]
 }

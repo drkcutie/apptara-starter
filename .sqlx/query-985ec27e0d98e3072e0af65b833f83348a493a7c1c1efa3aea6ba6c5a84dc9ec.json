@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT set_config('seed.readonly_user', $1, true) AS readonly_user, set_config('seed.readonly_password', $2, true) AS readonly_password",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "readonly_user",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "readonly_password",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "985ec27e0d98e3072e0af65b833f83348a493a7c1c1efa3aea6ba6c5a84dc9ec"
+}

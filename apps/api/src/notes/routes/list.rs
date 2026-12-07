@@ -14,6 +14,7 @@ use crate::notes::service;
     description = "Lists every Note, newest first.",
     responses(
         (status = OK, description = "All Notes, newest first", body = Vec<Note>),
+        (status = UNAUTHORIZED, description = "The request has no valid bearer token", body = ErrorBody),
         (status = INTERNAL_SERVER_ERROR, description = "The Notes could not be read", body = ErrorBody)
     )
 )]

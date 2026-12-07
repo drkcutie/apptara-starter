@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DO $$\nDECLARE\n  readonly_user text := current_setting('seed.readonly_user');\n  readonly_password text := current_setting('seed.readonly_password');\nBEGIN\n  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = readonly_user) THEN\n    EXECUTE format('ALTER ROLE %I WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', readonly_user, readonly_password);\n  ELSE\n    EXECUTE format('CREATE ROLE %I WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', readonly_user, readonly_password);\n  END IF;\n  EXECUTE format('ALTER ROLE %I SET default_transaction_read_only = on', readonly_user);\n  EXECUTE format('GRANT CONNECT ON DATABASE %I TO %I', current_database(), readonly_user);\n  EXECUTE format('GRANT USAGE ON SCHEMA public TO %I', readonly_user);\n  EXECUTE format('GRANT SELECT ON ALL TABLES IN SCHEMA public TO %I', readonly_user);\n  EXECUTE format('GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO %I', readonly_user);\n  EXECUTE format('ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO %I', readonly_user);\n  EXECUTE format('ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON SEQUENCES TO %I', readonly_user);\nEND\n$$",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "0b4dbb17c29119f5af00e01bdc4597212e6e45af2ec6e29e9b9b782ad7589ac3"
+}

@@ -88,6 +88,10 @@ jobs:
           POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
+          AUTH_JWKS_URL: ${{ vars.AUTH_JWKS_URL }}
+          AUTH_ISSUER: ${{ vars.AUTH_ISSUER }}
+          AUTH_AUDIENCE: ${{ vars.AUTH_AUDIENCE }}
+          AUTH_SIGN_IN_URL: ${{ vars.AUTH_SIGN_IN_URL }}
           IMAGE_REPOSITORY: ${{ needs.images.outputs.repository }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
@@ -97,6 +101,10 @@ jobs:
             "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" \
             "DATABASE_URL=$DATABASE_URL" \
             "SITE_ADDRESS=$SITE_ADDRESS" \
+            "AUTH_JWKS_URL=$AUTH_JWKS_URL" \
+            "AUTH_ISSUER=$AUTH_ISSUER" \
+            "AUTH_AUDIENCE=$AUTH_AUDIENCE" \
+            "AUTH_SIGN_IN_URL=$AUTH_SIGN_IN_URL" \
             "IMAGE_REPOSITORY=$IMAGE_REPOSITORY" \
             "IMAGE_TAG=$IMAGE_TAG" \
             | ssh "$DEPLOY_TARGET" "mkdir -p '$DEPLOY_PATH' && umask 077 && cat > '$DEPLOY_PATH/.env'"

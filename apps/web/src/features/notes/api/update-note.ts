@@ -5,7 +5,8 @@ import { getApiClient } from "./get-api-client";
 import { readNoteId, readNoteInput } from "./read-note-form";
 
 export async function updateNote(formData: FormData): Promise<void> {
-  const { error } = await getApiClient().PUT("/notes/{id}", {
+  const apiClient = await getApiClient();
+  const { error } = await apiClient.PUT("/notes/{id}", {
     params: { path: { id: readNoteId(formData) } },
     body: readNoteInput(formData),
   });
