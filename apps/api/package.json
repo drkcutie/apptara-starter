@@ -2,7 +2,7 @@
   "name": "api",
   "private": true,
   "scripts": {
-    "dev": "docker compose -f ../../compose.yml -f ../../compose.dev.yml up --build api",
+    "dev": "bash scripts/dev.sh",
     "build": "cargo build --release --locked -p api",
     "test": "cargo nextest run --locked --workspace",
     "typecheck": "cargo clippy --locked --workspace --all-targets -- -D warnings",

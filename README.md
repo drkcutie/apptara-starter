@@ -51,7 +51,7 @@ export API_URL=http://localhost:8080 AUTH_SIGN_IN_URL=http://localhost:8081/toke
 pnpm dev
 ```
 
-`pnpm dev` starts PostgreSQL, migrations, the dev token issuer `auth-dev` and the API through Docker Compose, and the web app with `next dev`. Once it is up, run `pnpm seed` in a second terminal: it creates `admin@test.local` and `member@test.local` with the seed passwords, the read-only database role, and saved sign-in sessions for `pnpm verify`. Run it again when sessions expire. The `verify` skill (`.claude/skills/verify/SKILL.md`) covers running the full stack detached, as CI does.
+`pnpm dev` starts PostgreSQL, migrations, the dev token issuer `auth-dev` and the API through Docker Compose, and the web app with `next dev`. Once the API is up it runs `pnpm seed`, which adds a welcome Note and creates `admin@test.local` and `member@test.local` with the seed passwords, the read-only database role, and saved sign-in sessions for `pnpm verify`; sign in as either account and the Note is there. Run `pnpm seed` again when sessions expire. The `verify` skill (`.claude/skills/verify/SKILL.md`) covers running the full stack detached, as CI does.
 
 ## Commands
 
