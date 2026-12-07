@@ -1,7 +1,7 @@
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use super::models::Note;
+use super::model::Note;
 
 pub async fn list_notes(pool: &PgPool) -> Result<Vec<Note>, sqlx::Error> {
     sqlx::query_as!(

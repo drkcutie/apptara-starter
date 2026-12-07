@@ -5,7 +5,7 @@ use axum::http::StatusCode;
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use super::service;
+use crate::notes::service;
 
 #[utoipa::path(
     delete,

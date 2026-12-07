@@ -5,8 +5,8 @@ use axum::extract::{Path, State};
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use super::models::{Note, NoteInput};
-use super::service;
+use crate::notes::model::{Note, NoteInput};
+use crate::notes::service;
 
 #[utoipa::path(
     put,

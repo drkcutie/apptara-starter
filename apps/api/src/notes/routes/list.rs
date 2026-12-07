@@ -3,8 +3,8 @@ use axum::Json;
 use axum::extract::State;
 use sqlx::PgPool;
 
-use super::models::Note;
-use super::service;
+use crate::notes::model::Note;
+use crate::notes::service;
 
 #[utoipa::path(
     get,

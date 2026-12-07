@@ -5,8 +5,8 @@ use axum::extract::rejection::JsonRejection;
 use axum::http::StatusCode;
 use sqlx::PgPool;
 
-use super::models::{Note, NoteInput};
-use super::service;
+use crate::notes::model::{Note, NoteInput};
+use crate::notes::service;
 
 #[utoipa::path(
     post,
