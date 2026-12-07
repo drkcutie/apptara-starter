@@ -34,7 +34,7 @@ function listGitVisibleFiles(root: string): string[] {
     .sort();
 }
 
-function readVendoredFolders(root: string): string[] {
+export function readVendoredFolders(root: string): string[] {
   const listFile = join(root, vendoredListPath);
   if (!existsSync(listFile)) {
     return [];
