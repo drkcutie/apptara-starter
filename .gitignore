@@ -10,3 +10,5 @@ AGENTS.md
 playwright/.auth/
 .claude/worktrees/
 artifacts/
+.claude/state/
+.claude/settings.local.json
