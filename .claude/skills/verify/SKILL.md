@@ -37,7 +37,7 @@ Change the ports (and the URLs that carry them) when another stack holds them, a
 2. `pnpm --filter @repo/verify exec playwright install chromium`, once per machine.
 3. `pnpm seed`. It creates admin@test.local and member@test.local with the passwords above, the read-only database role, and saves each role's signed-in session to `playwright/.auth/<role>.json`. Run it again whenever sessions expire. It refuses to run when `APP_ENV=production`.
 
-For hot reload while you edit, `pnpm dev` runs the API stack in the foreground through Compose and the web app with `next dev`. It reads settings from the shell, not `.env.local`: run `set -a; . ./.env.local; set +a`, then export `API_URL=http://localhost:8080` and `AUTH_SIGN_IN_URL=http://localhost:8081/token` (your API and `auth-dev` ports), and stop the detached `web` container or pick another `WEB_PORT`. Verify against the detached Compose stack: it is what CI drives.
+For hot reload while you edit, `pnpm dev` runs the API stack in the foreground through Compose and the web app with `next dev`. It reads settings from the shell, not `.env.local`: run `set -a; . ./.env.local; set +a`, then export `API_URL=http://localhost:8080` and `AUTH_SIGN_IN_URL=http://localhost:8081/token` (your API and `auth-dev` ports), and stop the detached `web` container or pick another `WEB_PORT`. Stopping `pnpm dev` stops the `api` container too; step 1 brings it back. Verify against the detached Compose stack: it is what CI drives.
 
 ## Doctor
 
