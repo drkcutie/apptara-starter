@@ -1,4 +1,4 @@
-import { listNotes, NoteList } from "@/features/notes";
+import { createNote, deleteNote, listNotes, NoteForm, NoteList, updateNote } from "@/features/notes";
 
 export const dynamic = "force-dynamic";
 
@@ -7,7 +7,8 @@ export default async function NotesPage() {
   return (
     <main>
       <h1>Notes</h1>
-      <NoteList notes={notes} />
+      <NoteForm action={createNote} submitLabel="Add note" />
+      <NoteList notes={notes} onUpdate={updateNote} onDelete={deleteNote} />
     </main>
   );
 }
