@@ -3,22 +3,26 @@
   "globalPassThroughEnv": ["DATABASE_URL", "SQLX_OFFLINE", "API_URL", "API_PORT", "DATABASE_PORT", "WEB_PORT", "PATH", "HOME", "CARGO_HOME", "RUSTUP_HOME"],
   "tasks": {
     "api#openapi": {
-      "inputs": ["src/**", "migrations/**", "Cargo.toml", "../../Cargo.toml", "../../Cargo.lock", "../../.sqlx/**"],
+      "inputs": ["src/**", "migrations/**", "Cargo.toml", "../../crates/**", "../../Cargo.toml", "../../Cargo.lock", "../../.sqlx/**"],
       "outputs": ["../../packages/api-client/openapi.json"]
     },
     "@repo/api-client#generate": {
       "dependsOn": ["api#openapi"],
-      "inputs": ["openapi.json"],
+      "inputs": ["openapi.json", "scripts/**"],
       "outputs": ["src/schema.ts"]
     },
     "generate": {},
     "api#build": {
-      "inputs": ["src/**", "migrations/**", "Cargo.toml", "../../Cargo.toml", "../../Cargo.lock", "../../.sqlx/**"],
+      "inputs": ["src/**", "migrations/**", "Cargo.toml", "../../crates/**", "../../Cargo.toml", "../../Cargo.lock", "../../.sqlx/**"],
       "outputs": []
     },
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "api#typecheck": {
+      "inputs": ["src/**", "tests/**", "migrations/**", "Cargo.toml", "../../crates/**", "../../Cargo.toml", "../../Cargo.lock", "../../.sqlx/**"],
+      "outputs": []
     },
     "typecheck": {
       "dependsOn": ["^build"]
