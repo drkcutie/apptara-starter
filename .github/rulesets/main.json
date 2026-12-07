@@ -37,6 +37,7 @@
           { "context": "tests", "integration_id": 15368 },
           { "context": "e2e-and-invariants", "integration_id": 15368 },
           { "context": "build-apps", "integration_id": 15368 },
+          { "context": "compose-prod", "integration_id": 15368 },
           { "context": "pr-title", "integration_id": 15368 },
           { "context": "gitleaks", "integration_id": 15368 },
           { "context": "osv-scanner", "integration_id": 15368 },

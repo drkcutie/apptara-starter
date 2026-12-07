@@ -122,3 +122,10 @@ jobs:
         with:
           rust: "true"
       - run: pnpm turbo run build
+
+  compose-prod:
+    needs: tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: bash .github/scripts/test-compose-prod.sh

@@ -17,6 +17,7 @@ const allowedFiles = new Set([
   ".gitignore",
   ".mcp.json",
   "CLAUDE.md",
+  "Caddyfile",
   "Cargo.lock",
   "Cargo.toml",
   "DESIGN.md",
