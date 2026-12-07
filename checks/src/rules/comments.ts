@@ -15,7 +15,7 @@ export const rule: Rule = {
     project.files.flatMap((file) => {
       const text = readFileSync(join(project.root, file), "utf8");
       return findBannedComments(file, text).map((comment) => ({
-        location: `${file}:${lineOf(text, comment.start)}`,
+        location: `${file}:${String(lineOf(text, comment.start))}`,
       }));
     }),
 };

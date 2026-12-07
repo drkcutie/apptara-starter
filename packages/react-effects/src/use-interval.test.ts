@@ -12,7 +12,9 @@ afterEach(() => {
 
 test("calls the callback once per elapsed delay", () => {
   const onTick = vi.fn();
-  renderHook(() => useInterval(onTick, 1000));
+  renderHook(() => {
+    useInterval(onTick, 1000);
+  });
 
   vi.advanceTimersByTime(3500);
 
@@ -21,7 +23,9 @@ test("calls the callback once per elapsed delay", () => {
 
 test("stops calling the callback after unmount", () => {
   const onTick = vi.fn();
-  const { unmount } = renderHook(() => useInterval(onTick, 1000));
+  const { unmount } = renderHook(() => {
+    useInterval(onTick, 1000);
+  });
 
   unmount();
   vi.advanceTimersByTime(5000);
@@ -32,9 +36,14 @@ test("stops calling the callback after unmount", () => {
 test("calls the latest callback without restarting the interval", () => {
   const firstTick = vi.fn();
   const latestTick = vi.fn();
-  const { rerender } = renderHook(({ onTick }) => useInterval(onTick, 1000), {
-    initialProps: { onTick: firstTick },
-  });
+  const { rerender } = renderHook(
+    ({ onTick }) => {
+      useInterval(onTick, 1000);
+    },
+    {
+      initialProps: { onTick: firstTick },
+    },
+  );
 
   vi.advanceTimersByTime(600);
   rerender({ onTick: latestTick });

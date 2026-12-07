@@ -1,0 +1,1 @@
+Arbitrary z-index values (`z-index: 9999`, `zIndex: 50`, `z-[999]`) are banned. Use a named layer variable such as `z-index: var(--z-modal)` instead, defined once in the global stylesheet.

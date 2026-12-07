@@ -1,0 +1,1 @@
+Ignored promises (a call without `await`, or `void promise`) are banned. Use `await` or return the promise instead, and handle failures with try/catch and the logger.

@@ -73,7 +73,7 @@ function runCheck(sampleProject: string): { exitCode: number | null; output: str
   }
 }
 
-describe.each(foldersIn(samplesFolder))("%s", (ruleId) => {
+describe.concurrent.each(foldersIn(samplesFolder))("%s", (ruleId) => {
   const ruleSamples = join(samplesFolder, ruleId);
   const cases = foldersIn(ruleSamples);
   const passingCases = cases.filter((name) => name.endsWith(".pass"));

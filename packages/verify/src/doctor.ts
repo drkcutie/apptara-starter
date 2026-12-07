@@ -48,7 +48,7 @@ async function checkFeaturePages(
     return [
       {
         check: browserCheck,
-        problem: `${describe(error).split("\n")[0]}. Run pnpm --filter @repo/verify exec playwright install chromium.`,
+        problem: `${describe(error).split("\n")[0] ?? ""}. Run pnpm --filter @repo/verify exec playwright install chromium.`,
       },
     ];
   }
@@ -70,7 +70,7 @@ async function checkFeaturePages(
           check,
           problem:
             response === null || !response.ok()
-              ? `the page answered ${response?.status() ?? "nothing"}. Check the web container logs.`
+              ? `the page answered ${String(response?.status() ?? "nothing")}. Check the web container logs.`
               : isBounced
                 ? "the session was refused and the page sent the browser to sign in. Run pnpm seed again."
                 : undefined,

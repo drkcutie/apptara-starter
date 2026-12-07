@@ -72,11 +72,18 @@ const noEffects: Rule.RuleModule = {
           context.report({ node, messageId: "banned" });
         }
       },
-      ImportDeclaration: (node) => reportSource(node, node.source.value),
-      ExportNamedDeclaration: (node) => reportSource(node, node.source?.value),
-      ExportAllDeclaration: (node) => reportSource(node, node.source.value),
-      ImportExpression: (node) =>
-        reportSource(node, node.source.type === "Literal" ? node.source.value : undefined),
+      ImportDeclaration: (node) => {
+        reportSource(node, node.source.value);
+      },
+      ExportNamedDeclaration: (node) => {
+        reportSource(node, node.source?.value);
+      },
+      ExportAllDeclaration: (node) => {
+        reportSource(node, node.source.value);
+      },
+      ImportExpression: (node) => {
+        reportSource(node, node.source.type === "Literal" ? node.source.value : undefined);
+      },
       CallExpression: (node) => {
         const [firstArgument] = node.arguments;
         if (

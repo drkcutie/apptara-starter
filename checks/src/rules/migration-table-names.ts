@@ -23,6 +23,6 @@ export const rule: Rule = {
           const tableName = (match[1] ?? "").split(".").at(-1) ?? "";
           return !snakeCase.test(tableName);
         })
-        .map((match) => ({ location: `${file}:${lineOf(sql, match.index)}` }));
+        .map((match) => ({ location: `${file}:${String(lineOf(sql, match.index))}` }));
     }),
 };

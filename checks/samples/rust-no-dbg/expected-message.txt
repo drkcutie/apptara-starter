@@ -1,0 +1,1 @@
+`dbg!` is banned. Use `tracing::debug!` with structured fields, or a test assertion, instead.

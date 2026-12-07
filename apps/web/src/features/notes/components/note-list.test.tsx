@@ -1,7 +1,9 @@
 import type { Note } from "@repo/api-client";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, type Mock, vi } from "vitest";
 import { NoteList } from "./note-list";
+
+type SubmitAction = (formData: FormData) => Promise<void>;
 
 afterEach(cleanup);
 
@@ -21,10 +23,10 @@ const notes: Note[] = [
 ];
 
 function noAction() {
-  return vi.fn<(formData: FormData) => Promise<void>>(async () => {});
+  return vi.fn<SubmitAction>(() => Promise.resolve());
 }
 
-function submittedFields(action: ReturnType<typeof vi.fn>): Record<string, FormDataEntryValue> {
+function submittedFields(action: Mock<SubmitAction>): Record<string, FormDataEntryValue> {
   const [formData] = action.mock.lastCall ?? [];
   return formData instanceof FormData ? Object.fromEntries(formData) : {};
 }
@@ -61,7 +63,9 @@ describe("NoteList", () => {
 
     fireEvent.click(within(noteItem("First note")).getByRole("button", { name: "Delete" }));
 
-    await waitFor(() => expect(onDelete).toHaveBeenCalledOnce());
+    await waitFor(() => {
+      expect(onDelete).toHaveBeenCalledOnce();
+    });
     expect(submittedFields(onDelete)).toEqual({ id: "00000000-0000-4000-8000-000000000001" });
   });
 
@@ -75,7 +79,9 @@ describe("NoteList", () => {
     });
     fireEvent.click(secondNote.getByRole("button", { name: "Save" }));
 
-    await waitFor(() => expect(onUpdate).toHaveBeenCalledOnce());
+    await waitFor(() => {
+      expect(onUpdate).toHaveBeenCalledOnce();
+    });
     expect(submittedFields(onUpdate)).toEqual({
       id: "00000000-0000-4000-8000-000000000002",
       title: "Second note, edited",

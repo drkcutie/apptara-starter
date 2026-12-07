@@ -29,7 +29,7 @@ export async function createSession(formData: FormData): Promise<void> {
     redirect(`${signInPath}?failed=1`);
   }
   if (!reply.ok) {
-    throw new Error(`Signing in failed: the auth provider answered ${reply.status}`);
+    throw new Error(`Signing in failed: the auth provider answered ${String(reply.status)}`);
   }
   const token = tokenReplySchema.parse(await reply.json());
   await saveSessionToken(token.accessToken, token.expiresIn);

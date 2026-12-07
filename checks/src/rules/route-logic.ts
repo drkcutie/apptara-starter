@@ -91,7 +91,7 @@ export const rule: Rule = {
       );
       for (const node of findLogic(source)) {
         const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
-        locations.push(`${file}:${line + 1}`);
+        locations.push(`${file}:${String(line + 1)}`);
       }
     }
     return locations.map((location) => ({ location }));

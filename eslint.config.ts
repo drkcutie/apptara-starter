@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { base, debugOutput, escapeHatches, hackyFixes, skippedTests } from "@repo/eslint-config";
 import { defineConfig } from "eslint/config";
 import {
   tsBooleanPrefixConfig,
@@ -20,6 +21,11 @@ const vendoredIgnores = Array.isArray(vendoredFolders)
 export default defineConfig([
   { ignores: vendoredIgnores },
   { ignores: ["checks/samples/**", "**/.next/**", ".claude/worktrees/**"] },
+  base,
+  escapeHatches,
+  hackyFixes,
+  debugOutput,
+  skippedTests,
   reactEffectsConfig,
   reactHooksConfig,
   tsEnumsConfig,

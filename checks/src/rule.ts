@@ -7,6 +7,15 @@ export type Violation = {
   location: string;
 };
 
+export type LintTool = "eslint" | "clippy" | "ast-grep";
+
+export type LintFinding = {
+  tool: LintTool;
+  code: string | null;
+  text: string;
+  location: string;
+};
+
 export type Severity = "error" | "notice";
 
 export type Rule = {
@@ -14,6 +23,7 @@ export type Rule = {
   severity?: Severity;
   message: string;
   run: (project: Project) => Violation[] | Promise<Violation[]>;
+  claims?: (finding: LintFinding) => boolean;
 };
 
 export type RuleFile = {
@@ -31,7 +41,8 @@ function isRule(value: unknown): value is Rule {
     typeof value.message === "string" &&
     (!("severity" in value) || value.severity === "error" || value.severity === "notice") &&
     "run" in value &&
-    typeof value.run === "function"
+    typeof value.run === "function" &&
+    (!("claims" in value) || typeof value.claims === "function")
   );
 }
 

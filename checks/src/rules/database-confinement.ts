@@ -8,6 +8,7 @@ const message =
 export const rule: Rule = {
   id: "database-confinement",
   message,
+  claims: (finding) => finding.tool === "ast-grep" && finding.code === "database-confinement",
   run: (project) => {
     const { areaOf } = loadCodeMap(project);
     const confinedFiles = project.files.filter((file) => {
@@ -19,7 +20,7 @@ export const rule: Rule = {
       if (finding.message !== message) {
         throw new Error("checks/ast-grep/rules/database-confinement.yml message has drifted.");
       }
-      return { location: `${finding.file}:${finding.line}` };
+      return { location: `${finding.file}:${String(finding.line)}` };
     });
   },
 };

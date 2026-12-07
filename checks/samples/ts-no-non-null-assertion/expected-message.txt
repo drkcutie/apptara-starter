@@ -1,0 +1,1 @@
+Non-null assertions (`value!`) are banned. Use a check that handles the missing case, such as `if (value === undefined)` or `value ?? fallback`, instead.

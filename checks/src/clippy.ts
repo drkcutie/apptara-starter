@@ -34,7 +34,7 @@ function readFinding(line: string): ClippyFinding | undefined {
   if (level !== "error" || !isRecord(code) || typeof code.code !== "string") {
     return undefined;
   }
-  const primarySpan = Array.isArray(spans)
+  const primarySpan: unknown = Array.isArray(spans)
     ? spans.find((span) => isRecord(span) && span.is_primary === true)
     : undefined;
   if (!isRecord(primarySpan)) {

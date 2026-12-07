@@ -34,7 +34,7 @@ export const rule: Rule = {
       );
       for (const statement of source.statements.filter((entry) => !isNamedReExport(entry))) {
         const { line } = source.getLineAndCharacterOfPosition(statement.getStart(source));
-        locations.push(`${file}:${line + 1}`);
+        locations.push(`${file}:${String(line + 1)}`);
       }
     }
     return locations.map((location) => ({ location }));

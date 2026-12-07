@@ -45,5 +45,5 @@ if (errors.length > 0) {
   process.stdout.write(`${errors.join("\n")}\n`);
   process.exitCode = 1;
 } else {
-  process.stdout.write(`pnpm check passed ${ruleCount} rules.\n`);
+  process.stdout.write(`pnpm check passed ${String(ruleCount)} rules.\n`);
 }

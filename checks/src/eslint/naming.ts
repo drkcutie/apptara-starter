@@ -100,7 +100,7 @@ export const tsIdentifierCaseConfig: Linter.Config[] = [
       { selector: "objectLiteralProperty", format: ["camelCase", "PascalCase", "UPPER_CASE"] },
       { selector: "objectLiteralMethod", format: ["camelCase", "PascalCase"] },
       {
-        selector: ["objectLiteralProperty", "typeProperty"],
+        selector: ["objectLiteralProperty", "objectLiteralMethod", "typeProperty"],
         modifiers: ["requiresQuotes"],
         format: null,
       },

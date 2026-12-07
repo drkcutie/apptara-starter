@@ -1,0 +1,1 @@
+Skipped tests (`.skip`, `.todo`, `.fixme`, `xit`) are banned. Use a passing test instead, or delete the test and open an issue for the missing behaviour.

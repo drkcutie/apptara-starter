@@ -1,0 +1,1 @@
+`std::mem::forget` and `Box::leak` are banned. Use normal ownership instead, keeping long-lived values in application state (`Arc<T>`) or a `std::sync::LazyLock`.

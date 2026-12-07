@@ -13,7 +13,9 @@ describe("SignInForm", () => {
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "secret" } });
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
-    await waitFor(() => expect(action).toHaveBeenCalledOnce());
+    await waitFor(() => {
+      expect(action).toHaveBeenCalledOnce();
+    });
     const [formData] = action.mock.lastCall ?? [];
     expect(formData instanceof FormData ? Object.fromEntries(formData) : {}).toEqual({
       email: "member@test.local",

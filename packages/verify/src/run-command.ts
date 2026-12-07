@@ -69,7 +69,7 @@ function createApiReader(settings: VerifySettings, role: FeatureMap["role"], rea
     const text = await response.text();
     reads.push({ path, status: response.status, body: parseBody(text) });
     if (!response.ok) {
-      throw new Error(`GET ${path} answered ${response.status}: ${text}`);
+      throw new Error(`GET ${path} answered ${String(response.status)}: ${text}`);
     }
     return text;
   };

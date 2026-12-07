@@ -1,0 +1,1 @@
+Ignored results (`let _ = ...`, `.ok();`, an unused `Result`) are banned. Use `?` to propagate the error, or `match` on it and log the failure with `tracing::error!`, instead.
