@@ -1,6 +1,6 @@
 # Accounts
 
-sync: 76d72bf
+sync: b8cbde1
 
 A visitor signs in with an email and password. A successful sign-in saves a session cookie and opens Notes.
 
