@@ -12,7 +12,8 @@
     "typecheck": "turbo run typecheck",
     "generate": "turbo run generate",
     "check": "node checks/src/main.ts",
-    "format": "node checks/src/format.ts"
+    "format": "node checks/src/format.ts",
+    "seed": "SQLX_OFFLINE=true cargo run --locked -q -p api --bin seed"
   },
   "devDependencies": {
     "turbo": "2.11.14"

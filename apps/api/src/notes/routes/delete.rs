@@ -18,6 +18,7 @@ use crate::notes::service;
         (status = NO_CONTENT, description = "The Note was deleted"),
         (status = BAD_REQUEST, description = "The id is malformed", body = ErrorBody),
         (status = NOT_FOUND, description = "No Note has this id", body = ErrorBody),
+        (status = UNAUTHORIZED, description = "The request has no valid bearer token", body = ErrorBody),
         (status = INTERNAL_SERVER_ERROR, description = "The Note could not be deleted", body = ErrorBody)
     )
 )]

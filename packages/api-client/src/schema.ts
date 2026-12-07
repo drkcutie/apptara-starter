@@ -86,6 +86,15 @@ export interface operations {
           "application/json": components["schemas"]["Note"][];
         };
       };
+      /** @description The request has no valid bearer token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
       /** @description The Notes could not be read */
       500: {
         headers: {
@@ -121,6 +130,15 @@ export interface operations {
       };
       /** @description The request body is not a Note */
       400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description The request has no valid bearer token */
+      401: {
         headers: {
           [name: string]: unknown;
         };
@@ -182,6 +200,15 @@ export interface operations {
           "application/json": components["schemas"]["ErrorBody"];
         };
       };
+      /** @description The request has no valid bearer token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
       /** @description No Note has this id */
       404: {
         headers: {
@@ -232,6 +259,15 @@ export interface operations {
       };
       /** @description The id is malformed */
       400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorBody"];
+        };
+      };
+      /** @description The request has no valid bearer token */
+      401: {
         headers: {
           [name: string]: unknown;
         };
