@@ -469,9 +469,9 @@ version = "0.1.0"
 dependencies = [
  "app-error",
  "axum",
+ "ed25519-dalek",
  "jsonwebtoken",
  "serde",
- "serde_json",
  "settings",
  "sha2",
  "tokio",
@@ -548,7 +548,9 @@ checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
 dependencies = [
  "curve25519-dalek",
  "ed25519",
+ "serde",
  "sha2",
+ "signature",
  "subtle",
  "zeroize",
 ]

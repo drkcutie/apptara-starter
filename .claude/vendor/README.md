@@ -15,7 +15,7 @@ The four skills and the Claude Code adapter they link to (`../../docs/harness/cl
 One recorded patch, `pstack/claude-skills-path.patch`, changes the output path `.cursor/skills/verify-<app>/` (and `.cursor/skills/verify-*/`) to our verify skill, `.claude/skills/verify/`, and `name: verify-<app>` to `name: verify`. Nothing else differs from upstream.
 
 - Update or re-vendor: `.claude/vendor/pstack/update.sh [commit]` fetches a fresh copy, applies the patch and copies it in. Then bump the pin in this file and in the script.
-- Prove the vendored copy matches upstream plus the patch: `CHECK_ONLY=true .claude/vendor/pstack/update.sh`. `checks/test/vendored-skills.test.ts` proves offline that the patch reapplies cleanly.
+- Prove the vendored copy matches upstream plus the patch: `CHECK_ONLY=true .claude/vendor/pstack/update.sh`.
 
 Known differences from our setup, handled by our own skills rather than the patch:
 

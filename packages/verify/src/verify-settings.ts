@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readSettings } from "@repo/env";
 import { sessionCookieName } from "@repo/session-cookie";
+import { createEnv } from "@t3-oss/env-core";
+import { config as loadDotenv } from "dotenv";
 import { z } from "zod";
 import type { SignedInRole, TestAccount } from "./index.ts";
 
@@ -18,19 +19,30 @@ const sessionSchema = z.object({
   cookies: z.array(z.object({ name: z.string(), value: z.string(), expires: z.number() })),
 });
 
-const verifySettingsSchema = z.object({
-  WEB_URL: z.url().describe("the web app URL, such as http://localhost:3000"),
-  VERIFY_API_URL: z
-    .url()
-    .describe("the API URL reachable from this machine, such as http://localhost:8080"),
-});
-
 export function readVerifySettings(repositoryRoot: string): VerifySettings {
-  const localSettings = join(repositoryRoot, localSettingsFile);
-  if (existsSync(localSettings)) {
-    process.loadEnvFile(localSettings);
-  }
-  const settings = readSettings(verifySettingsSchema, process.env);
+  loadDotenv({ path: join(repositoryRoot, localSettingsFile), quiet: true });
+  const settings = createEnv({
+    server: {
+      WEB_URL: z.url({ error: "must be the web app URL, such as http://localhost:3000" }),
+      VERIFY_API_URL: z.url({
+        error: "must be the API URL reachable from this machine, such as http://localhost:8080",
+      }),
+    },
+    runtimeEnv: process.env,
+    isServer: true,
+    emptyStringAsUndefined: true,
+    onValidationError: (issues) => {
+      const problems = issues.map(({ path = [], message }) => {
+        const names = path.map((segment) =>
+          typeof segment === "object" ? String(segment.key) : String(segment),
+        );
+        return `${names.join(".")} ${message}`;
+      });
+      throw new Error(
+        `${problems.join(". ")}. Set them in the environment; .env.example lists every name.`,
+      );
+    },
+  });
   return {
     repositoryRoot,
     webUrl: settings.WEB_URL.replace(/\/+$/, ""),

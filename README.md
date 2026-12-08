@@ -108,7 +108,7 @@ This follows Lauren Tan's talk *All Code Is Slop (Except Mine)*: every time you 
 | **Turning a check off** | `any`, `@ts-ignore`, `eslint-disable` | Fix the real type or the real problem |
 | **Crashing on errors** | `unwrap()`, `expect()` in Rust | Handle the error with `?` or `match` |
 | **Hiding a bug** | `location.reload()`, waiting on a timer | Fix the cause, like updating state |
-| **Leftover debugging** | `console.log`, `dbg!` | Delete it, or use the logger |
+| **Leftover debugging** | `console.log`, `dbg!` | Delete it |
 | **Comments** | `// this works for now` | A clear name, or a test |
 | **Parts reaching into each other** | Notes importing from Bookings | Combine them in a page, or share a helper |
 | **Database code in the wrong place** | SQL in a route or the web app | Only in the part's `repo.rs` |
@@ -294,7 +294,6 @@ Server setup and secrets are in [`docs/adr/0002-compose-deployment.md`](docs/adr
 1. **Runs every Feature map on staging.** A Feature map is a short guide to one part of your app, plus a script that clicks through it. The routine runs each one on your live staging site.
 2. **Fixes maps that are out of date.** If the app changed and a map didn't, it updates the map and opens a pull request.
 3. **Cleans up stray docs.** It opens a pull request to delete markdown files nobody asked for.
-4. **Leaves a note on a GitHub issue saying "I ran today".**
 
 **Why:** if something breaks overnight, you find out the next morning.
 
@@ -308,7 +307,7 @@ Server setup and secrets are in [`docs/adr/0002-compose-deployment.md`](docs/adr
 
 The routine runs under your claude.ai account, so its commits show your name.
 
-**How you know it stopped:** if it misses a day, a GitHub workflow fails and Claude Code warns you when you open it.
+**How you know it stopped:** each run shows in the routine's history at https://claude.ai/code/routines.
 
 <details>
 <summary>Exact settings</summary>

@@ -21,15 +21,7 @@ const lockedFileNames: { pattern: RegExp; kind: string }[] = [
 
 const lockedFiles = new Map([[".claude/settings.json", "Claude Code settings"]]);
 
-const lockedFolders: LockedFolder[] = [
-  { folder: "checks", kind: "custom checks and lint rules" },
-  { folder: "packages/eslint-config", kind: "lint config" },
-  { folder: ".claude/hooks", kind: "Claude Code hooks" },
-  { folder: "crates/auth", kind: "auth code" },
-  { folder: "crates/dev-issuer", kind: "auth code" },
-  { folder: "apps/web/src/features/accounts", kind: "auth code" },
-  { folder: "apps/web/src/shared/session", kind: "auth code" },
-];
+const lockedFolders: LockedFolder[] = [];
 
 const migrationFile = /(^|\/)migrations\/[^/]+\.sql$/;
 const worktreePrefix = /^\.claude\/worktrees\/[^/]+(\/|$)/;

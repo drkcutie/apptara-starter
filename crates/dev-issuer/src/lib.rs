@@ -7,15 +7,13 @@ use axum::extract::rejection::JsonRejection;
 use axum::http::StatusCode;
 use axum::routing::{get, post, put};
 use axum::{Json, Router};
+use ed25519_dalek::pkcs8::{EncodePrivateKey, KeypairBytes};
 use jsonwebtoken::jwk::{Jwk, JwkSet, ThumbprintHash};
 use jsonwebtoken::{Algorithm, EncodingKey, Header, encode, get_current_timestamp};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use tokio::sync::Mutex;
 
-const ED25519_PKCS8_PREFIX: [u8; 16] = [
-    0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20,
-];
 const TOKEN_LIFETIME_SECONDS: u64 = 7 * 24 * 60 * 60;
 
 pub struct IssuerSettings {
@@ -71,10 +69,14 @@ struct Claims<'a> {
 }
 
 pub fn router(settings: &IssuerSettings) -> Result<Router, jsonwebtoken::errors::Error> {
-    let seed = Sha256::digest(settings.signing_secret.as_bytes());
-    let mut der = ED25519_PKCS8_PREFIX.to_vec();
-    der.extend_from_slice(&seed);
-    let signing_key = EncodingKey::from_ed_der(&der);
+    let seed: [u8; 32] = Sha256::digest(settings.signing_secret.as_bytes()).into();
+    let der = KeypairBytes {
+        secret_key: seed,
+        public_key: None,
+    }
+    .to_pkcs8_der()
+    .map_err(|_| jsonwebtoken::errors::ErrorKind::InvalidEddsaKey)?;
+    let signing_key = EncodingKey::from_ed_der(der.as_bytes());
     let mut public_key = Jwk::from_encoding_key(&signing_key, Algorithm::EdDSA)?;
     let key_id = public_key.thumbprint(ThumbprintHash::SHA256)?;
     public_key.common.key_id = Some(key_id.clone());

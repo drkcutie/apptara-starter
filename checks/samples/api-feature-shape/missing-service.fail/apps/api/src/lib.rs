@@ -1,2 +1,0 @@
-mod bookings;
-mod notes;

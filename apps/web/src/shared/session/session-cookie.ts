@@ -1,6 +1,6 @@
+import { sessionCookieName } from "@repo/session-cookie";
 import { cookies } from "next/headers";
 
-export const sessionCookieName = "session";
 export const signInPath = "/sign-in";
 
 export async function readSessionToken(): Promise<string | undefined> {

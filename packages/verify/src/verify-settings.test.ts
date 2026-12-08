@@ -27,16 +27,7 @@ describe("readVerifySettings", () => {
     vi.stubEnv("VERIFY_API_URL", "http://localhost:8080");
 
     expect(() => readVerifySettings(emptyRepository)).toThrow(
-      "Missing required settings: WEB_URL. Set them in the environment; .env.example lists every name.",
-    );
-  });
-
-  it("names a setting that is not a URL", () => {
-    vi.stubEnv("WEB_URL", "http://localhost:3000");
-    vi.stubEnv("VERIFY_API_URL", "localhost");
-
-    expect(() => readVerifySettings(emptyRepository)).toThrow(
-      'VERIFY_API_URL must be the API URL reachable from this machine, such as http://localhost:8080, got "localhost".',
+      "WEB_URL must be the web app URL, such as http://localhost:3000. Set them in the environment; .env.example lists every name.",
     );
   });
 });

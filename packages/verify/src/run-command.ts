@@ -11,9 +11,9 @@ import {
   type VerifySettings,
 } from "./verify-settings.ts";
 
-export const artifactsFolder = "artifacts";
+const artifactsFolder = "artifacts";
 
-export type EvidenceFiles = {
+type EvidenceFiles = {
   folder: string;
   screenshot: string;
   accessibilitySnapshot: string;

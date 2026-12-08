@@ -26,7 +26,7 @@ describe("register", () => {
 
     expect(exit).toHaveBeenCalledWith(1);
     expect(stderr).toHaveBeenCalledWith(
-      "The web app cannot start: Missing required settings: AUTH_SIGN_IN_URL. Set them in the environment; .env.example lists every name.\n",
+      "The web app cannot start: AUTH_SIGN_IN_URL must be a URL such as http://localhost:8081/token. Set them in the environment; .env.example lists every name.\n",
     );
   });
 

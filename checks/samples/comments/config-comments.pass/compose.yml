@@ -1,4 +1,0 @@
-# local database only
-services:
-  database:
-    image: postgres:19.0-trixie

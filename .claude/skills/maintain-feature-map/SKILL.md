@@ -1,6 +1,6 @@
 ---
 name: maintain-feature-map
-description: Daily upkeep of the Feature maps. Drives every Feature, fixes drifted map prose in at most one PR, files other findings as issues and writes the heartbeat.
+description: Daily upkeep of the Feature maps. Drives every Feature, fixes drifted map prose in at most one PR and files other findings as issues.
 disable-model-invocation: true
 argument-hint: "[web URL to drive, default from .env.local]"
 ---
@@ -9,7 +9,7 @@ argument-hint: "[web URL to drive, default from .env.local]"
 
 Read `.claude/skills/maintain-verification-skill/SKILL.md` and follow its pass, with the overrides below. Where the two disagree, this file wins. The verify skill it maintains is `.claude/skills/verify/`.
 
-Done means: every Feature with a map was driven with every command, the outcome is one of clean, changed or blocked, at most one PR is open for this run, every other finding is an issue, and the heartbeat issue shows this run.
+Done means: every Feature with a map was driven with every command, the outcome is one of clean, changed or blocked, at most one PR is open for this run, and every other finding is an issue. End by reporting the outcome, the Features driven, and the PR and issue URLs.
 
 ## Overrides
 
@@ -30,27 +30,3 @@ gh api -X POST "repos/$GITHUB_REPOSITORY/issues/<number>/comments" -f body="<fin
 gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="<title>" -f body="<finding>" -f "labels[]=<label>" --jq .html_url
 gh api -X POST "repos/$GITHUB_REPOSITORY/pulls" -f title="<title>" -f head="<branch>" -f base=main -f body="<summary>" --jq .html_url
 ```
-
-## Heartbeat
-
-Last step, whatever the outcome, including blocked. The heartbeat is the body of the one open issue labelled `agent-heartbeat`; the session-start hook and the watchdog read it. `pnpm heartbeat` finds or creates that issue, carries its `outcome:` over as `previous-outcome:`, counts `features-total` from the `verify.ts` drivers and replaces the body. It never comments, so the update sends no notifications.
-
-```bash
-pnpm heartbeat --outcome <clean|changed|blocked> --features-driven <Features whose commands all ran> \
-  [--pull-request <URL>]... [--issue <URL filed or commented on>]... [--blocked-reason "<one line>"]
-```
-
-`--blocked-reason` is required when the outcome is blocked. The command prints the body it wrote:
-
-```text
-last-run: 2026-12-08T03:00:00Z
-outcome: changed
-previous-outcome: clean
-features-driven: 2
-features-total: 2
-pull-request: https://github.com/<owner>/<repo>/pull/12
-issues: none
-blocked-reason: none
-```
-
-Report the same lines as your final message.
