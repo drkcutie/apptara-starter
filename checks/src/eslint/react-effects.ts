@@ -1,6 +1,5 @@
 import type { ESLint, Linter, Rule } from "eslint";
 import tseslint from "typescript-eslint";
-import { lintedFiles } from "../eslint-rule.ts";
 
 export const reactEffectsMessage =
   'React effects, effect hook libraries and browser timers are banned. Use a reviewed hook from @repo/react-effects instead (packages/react-effects is the only place they may appear), derive the value during render, or do the work in the event handler, for example `import { useInterval } from "@repo/react-effects"`.';
@@ -105,8 +104,7 @@ const reactEffectsPlugin: ESLint.Plugin = {
 export const reactEffectsConfig: Linter.Config[] = [
   {
     name: "react-effects",
-    files: [lintedFiles],
-    ignores: ["packages/react-effects/**"],
+    files: ["apps/web/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}", "packages/ui/**/*.{ts,tsx}"],
     languageOptions: { parser: tseslint.parser },
     plugins: { "react-effects": reactEffectsPlugin },
     rules: { "react-effects/no-effects": "error" },

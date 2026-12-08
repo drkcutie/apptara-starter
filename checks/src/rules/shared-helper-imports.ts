@@ -1,12 +1,10 @@
-import { describeReference, loadCodeMap } from "../boundaries.ts";
-import type { Rule } from "../rule.ts";
+import { boundaryMessages } from "../../dependency-cruiser/config.ts";
+import { lintCodes, lintRule } from "../lint/findings.ts";
 
-export const rule: Rule = {
-  id: "shared-helper-imports",
-  message:
-    "Shared helpers importing a Feature are banned. Use a parameter or callback passed in by the Feature instead, so the helper stays free of business rules.",
-  run: (project) =>
-    loadCodeMap(project)
-      .references.filter(({ from, to }) => from.kind === "shared" && to?.kind === "feature")
-      .map((reference) => ({ location: describeReference(reference) })),
-};
+const id = "shared-helper-imports";
+
+export const rule = lintRule({
+  id,
+  message: boundaryMessages[id],
+  claims: lintCodes("dependency-cruiser", [id]),
+});

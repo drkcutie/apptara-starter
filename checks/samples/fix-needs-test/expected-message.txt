@@ -1,1 +1,0 @@
-Fix PRs without a test or check change are banned. Use a test that fails without the fix instead, for example a case in a `*.test.ts` file, `apps/api/tests/` or `checks/samples/`.

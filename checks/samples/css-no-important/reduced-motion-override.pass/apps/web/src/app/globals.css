@@ -1,0 +1,11 @@
+main h1 {
+  color: red;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

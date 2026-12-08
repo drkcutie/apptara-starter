@@ -84,46 +84,50 @@ export const tsVagueNamesConfig: Linter.Config[] = [
   }),
 ];
 
-export const tsIdentifierCaseConfig: Linter.Config[] = [
-  typeScriptConfig("ts-identifier-case", {
-    "@typescript-eslint/naming-convention": [
-      "error",
-      {
-        selector: "default",
-        format: ["camelCase"],
-        leadingUnderscore: "forbid",
-        trailingUnderscore: "forbid",
-      },
-      { selector: "import", format: ["camelCase", "PascalCase"] },
-      { selector: ["variable", "function"], format: ["camelCase", "PascalCase"] },
-      { selector: "typeLike", format: ["PascalCase"] },
-      { selector: "objectLiteralProperty", format: ["camelCase", "PascalCase", "UPPER_CASE"] },
-      { selector: "objectLiteralMethod", format: ["camelCase", "PascalCase"] },
-      {
-        selector: ["objectLiteralProperty", "objectLiteralMethod", "typeProperty"],
-        modifiers: ["requiresQuotes"],
-        format: null,
-      },
-    ],
-  }),
-];
-
-export const tsBooleanPrefixConfig: Linter.Config[] = [
+const identifierCaseOptions = [
   {
-    ...typeScriptConfig("ts-boolean-prefix", {
-      "@typescript-eslint/naming-convention": [
-        "error",
-        {
-          selector: "variable",
-          types: ["boolean"],
-          format: null,
-          prefix: ["is", "has", "can", "should"],
-        },
-      ],
-    }),
-    languageOptions: {
-      parser: tseslint.parser,
-      parserOptions: { projectService: { allowDefaultProject: ["*.ts"] } },
-    },
+    selector: "default",
+    format: ["camelCase"],
+    leadingUnderscore: "forbid",
+    trailingUnderscore: "forbid",
+  },
+  { selector: "import", format: ["camelCase", "PascalCase"] },
+  { selector: ["variable", "function"], format: ["camelCase", "PascalCase"] },
+  { selector: "typeLike", format: ["PascalCase"] },
+  { selector: "objectLiteralProperty", format: ["camelCase", "PascalCase", "UPPER_CASE"] },
+  { selector: "objectLiteralMethod", format: ["camelCase", "PascalCase"] },
+  {
+    selector: ["objectLiteralProperty", "objectLiteralMethod", "typeProperty"],
+    modifiers: ["requiresQuotes"],
+    format: null,
   },
 ];
+
+const formatAfterPrefixIsStripped = ["PascalCase"];
+
+const booleanPrefixOptions = {
+  selector: "variable",
+  types: ["boolean"],
+  format: formatAfterPrefixIsStripped,
+  prefix: ["is", "has", "can", "should"],
+};
+
+export const missingBooleanPrefixText = "must have one of the following prefixes";
+
+const namingConventionConfig: Linter.Config = {
+  ...typeScriptConfig("ts-naming", {
+    "@typescript-eslint/naming-convention": [
+      "error",
+      ...identifierCaseOptions,
+      booleanPrefixOptions,
+    ],
+  }),
+  languageOptions: {
+    parser: tseslint.parser,
+    parserOptions: { projectService: { allowDefaultProject: ["*.ts"] } },
+  },
+};
+
+export const tsIdentifierCaseConfig: Linter.Config[] = [namingConventionConfig];
+
+export const tsBooleanPrefixConfig: Linter.Config[] = [namingConventionConfig];

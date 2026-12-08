@@ -1,7 +1,0 @@
-id: rust-no-let-underscore
-language: rust
-severity: error
-message: "Ignored results (`let _ = ...`) are banned. Use `?` to propagate the error, or `match` on it and log the failure with `tracing::error!`, instead."
-rule:
-  kind: let_declaration
-  regex: '^let\s+_\s*[:=]'

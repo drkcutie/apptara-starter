@@ -1,8 +1,18 @@
-import { eslintRule } from "../eslint-rule.ts";
-import { tsIdentifierCaseConfig, tsIdentifierCaseMessage } from "../eslint/naming.ts";
+import { missingBooleanPrefixText, tsIdentifierCaseMessage } from "../eslint/naming.ts";
+import { findNamingFindings } from "../naming-findings.ts";
+import type { Rule } from "../rule.ts";
 
-export const rule = eslintRule(
-  "ts-identifier-case",
-  tsIdentifierCaseMessage,
-  tsIdentifierCaseConfig,
-);
+const namingConvention = "@typescript-eslint/naming-convention";
+
+export const rule: Rule = {
+  id: "ts-identifier-case",
+  message: tsIdentifierCaseMessage,
+  claims: (finding) =>
+    finding.tool === "eslint" &&
+    finding.code === namingConvention &&
+    !finding.text.includes(missingBooleanPrefixText),
+  run: async (project) =>
+    (await findNamingFindings(project))
+      .filter(({ text }) => !text.includes(missingBooleanPrefixText))
+      .map(({ location }) => ({ location })),
+};

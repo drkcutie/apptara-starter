@@ -1,6 +1,4 @@
 export const hackyFixMessages = {
-  domAccess:
-    "Direct DOM access through `document` is banned. Use React state, props and refs instead, or a reviewed hook from the effects package for browser APIs.",
   pageReload:
     "Page reloads (`location.reload()`) are banned. Use a state update, or `router.refresh()` from `next/navigation` to re-fetch server data, instead.",
   forcedRerender:

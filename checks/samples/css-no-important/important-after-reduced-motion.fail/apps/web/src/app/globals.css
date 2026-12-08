@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+main h1 {
+  color: red !important;
+}

@@ -7,7 +7,7 @@ export type Violation = {
   location: string;
 };
 
-export type LintTool = "eslint" | "clippy" | "ast-grep";
+export type LintTool = "eslint" | "clippy" | "ast-grep" | "dependency-cruiser";
 
 export type LintFinding = {
   tool: LintTool;

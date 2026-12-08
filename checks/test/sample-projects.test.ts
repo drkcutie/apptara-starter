@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 const samplesFolder = fileURLToPath(new URL("../samples/", import.meta.url));
 const rulesFolder = fileURLToPath(new URL("../src/rules/", import.meta.url));
 const checkEntry = fileURLToPath(new URL("../src/main.ts", import.meta.url));
-const pullRequestVariables = new Set(["PR_TITLE", "PR_CHANGED_FILES", "GITHUB_ACTIONS"]);
+const pullRequestVariables = new Set(["PR_TITLE", "GITHUB_ACTIONS"]);
 
 function foldersIn(folder: string): string[] {
   return readdirSync(folder, { withFileTypes: true })

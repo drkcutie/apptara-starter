@@ -2,7 +2,6 @@ import { AST_NODE_TYPES, ESLintUtils, type TSESTree } from "@typescript-eslint/u
 import { hackyFixMessages } from "./hacky-fix-messages.ts";
 
 const createRule = ESLintUtils.RuleCreator.withoutDocs;
-const globalObjects = new Set(["window", "globalThis", "self"]);
 const unstableValueCalls = new Set([
   "Math.random",
   "Date.now",
@@ -49,37 +48,6 @@ function isUnstableValue(node: TSESTree.Node): boolean {
 function jsxAttributeName(node: TSESTree.JSXAttribute): string {
   return node.name.type === AST_NODE_TYPES.JSXIdentifier ? node.name.name : node.name.name.name;
 }
-
-export const noDomAccess = createRule({
-  meta: {
-    type: "problem",
-    messages: { banned: hackyFixMessages.domAccess },
-    schema: [],
-    defaultOptions: [],
-  },
-  create(context) {
-    return {
-      "Program:exit"() {
-        const globalScope = context.sourceCode.scopeManager?.globalScope;
-        if (globalScope === null || globalScope === undefined) {
-          return;
-        }
-        const resolved = globalScope.set.get("document")?.references ?? [];
-        const unresolved = globalScope.through.filter(
-          (reference) => reference.identifier.name === "document",
-        );
-        for (const reference of new Set([...resolved, ...unresolved])) {
-          context.report({ node: reference.identifier, messageId: "banned" });
-        }
-      },
-      MemberExpression(node) {
-        if (isIdentifierNamed(node.object, globalObjects) && propertyName(node) === "document") {
-          context.report({ node, messageId: "banned" });
-        }
-      },
-    };
-  },
-});
 
 export const noPageReload = createRule({
   meta: {

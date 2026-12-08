@@ -1,1 +1,1 @@
-`!important` is banned. Use a more specific selector or fix the conflicting rule's order instead.
+`!important` outside a `@media (prefers-reduced-motion)` block is banned. Use a more specific selector or fix the conflicting rule's order instead.

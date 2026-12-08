@@ -1,2 +1,0 @@
-mod notes;
-mod shared;

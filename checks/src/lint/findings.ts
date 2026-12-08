@@ -2,6 +2,7 @@ import type { Project } from "../project.ts";
 import type { LintFinding, LintTool, Rule } from "../rule.ts";
 import { runAstGrep } from "./ast-grep.ts";
 import { runClippy } from "./clippy.ts";
+import { runDependencyCruiser } from "./dependency-cruiser.ts";
 import { runEslint } from "./eslint.ts";
 
 type Claim = (finding: LintFinding) => boolean;
@@ -10,7 +11,8 @@ const findingsByRoot = new Map<string, Promise<LintFinding[]>>();
 
 async function runAllTools(project: Project): Promise<LintFinding[]> {
   const eslintFindings = await runEslint(project);
-  return [...eslintFindings, ...runClippy(project), ...runAstGrep(project)];
+  const importFindings = await runDependencyCruiser(project);
+  return [...eslintFindings, ...importFindings, ...runClippy(project), ...runAstGrep(project)];
 }
 
 export function findLintFindings(project: Project): Promise<LintFinding[]> {

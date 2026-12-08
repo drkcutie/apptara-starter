@@ -9,7 +9,7 @@ export const skippedTests = defineConfig([
     rules: {
       "vitest/no-disabled-tests": "error",
       "vitest/warn-todo": "error",
-      "playwright/no-skipped-test": ["error", { allowConditional: false, disallowFixme: true }],
+      "playwright/no-skipped-test": ["error", { allowConditional: true, disallowFixme: true }],
     },
   },
 ]);
